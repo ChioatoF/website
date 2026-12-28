@@ -1,0 +1,103 @@
+{
+  "contactEmail": "franco@francochioato.com.ar",
+  "socialLinks": {
+    "instagram": "https://instagram.com/fchioato",
+    "linkedin": "https://linkedin.com/in/franco-chioato"
+  },
+  "cvItems": [
+    {
+      "id": "cv-utdt",
+      "roleEs": "Profesor Auxiliar",
+      "roleEn": "Teaching Assistant",
+      "org": "Universidad Torcuato Di Tella (UTDT)",
+      "period": "Actualidad / Present",
+      "descEs": "Docencia auxiliar y acompañamiento académico a estudiantes en POD - Programación Orientada al Diseño, de la licenciatura en Diseño.",
+      "descEn": "Teaching assistance and academic support for undergraduate students in the \"Design-Oriented Programming\" subject, from the Design Degree."
+    },
+    {
+      "id": "cv-tumo",
+      "roleEs": "Experiencia en Educación Tecnológica",
+      "roleEn": "Technology Education Experience",
+      "org": "TUMO Buenos Aires",
+      "period": "",
+      "descEs": "Participación en programas de formación tecnológica y aprendizaje práctico.",
+      "descEn": "Involvement in hands-on technology education and youth learning programs."
+    },
+    {
+      "id": "cv-ieee-uba",
+      "roleEs": "Liderazgo y Coordinación de Capítulos",
+      "roleEn": "Branch Leadership & Chapter Coordination",
+      "org": "IEEE Student Branch — UBA (FIUBA)",
+      "period": "",
+      "descEs": "Coordinación de iniciativas estudiantiles y capítulos técnicos (AP-S, BTS, ComSoc, Computer Society, EPS, MTT-S, PES), con proyección hacia IEEE Global.",
+      "descEn": "Coordination of student initiatives and technical chapters (AP-S, BTS, ComSoc, Computer Society, EPS, MTT-S, PES), with an outlook toward IEEE Global roles."
+    },
+    {
+      "id": "cv-fiuba",
+      "roleEs": "Estudios de Grado en Ingeniería",
+      "roleEn": "Undergraduate Engineering Studies",
+      "org": "FIUBA — Universidad de Buenos Aires",
+      "period": "En curso / In progress",
+      "descEs": "Cursada y exámenes en Álgebra, Física de Partículas y Análisis Matemático (Cálculo).",
+      "descEn": "Coursework and exams in Algebra, Particle Physics, and Calculus."
+    }
+  ],
+  "volunteeringItems": [
+    {
+      "id": "vol-1798500769187",
+      "titleEs": "Voluntario",
+      "titleEn": "Volunteer",
+      "org": "Roboteam / IEEE Women in Engineering Argentina",
+      "period": "En curso / Ongoing",
+      "descEs": "",
+      "descEn": ""
+    },
+    {
+      "id": "vol-ieee",
+      "titleEs": "Organización de Eventos y Divulgación",
+      "titleEn": "Event Organization & Outreach",
+      "org": "IEEE UBA Student Branch",
+      "period": "En curso / Ongoing",
+      "descEs": "Coordinación de jornadas técnicas, charlas y actividades para la comunidad estudiantil (incluyendo IEEE Day).",
+      "descEn": "Coordination of technical talks, workshops, and student community activities (including IEEE Day)."
+    },
+    {
+      "id": "vol-yota",
+      "titleEs": "Actividades Juveniles de Radioafición",
+      "titleEn": "Youth Amateur Radio Activities",
+      "org": "YOTA Argentina / Radio Club Argentino",
+      "period": "En curso / Ongoing",
+      "descEs": "Difusión de la radioafición y acompañamiento a nuevos interesados.",
+      "descEn": "Promoting amateur radio and welcoming newcomers."
+    }
+  ],
+  "honorsItems": [],
+  "hobbies": [
+    {
+      "es": "Filatelia",
+      "en": "Philately"
+    },
+    {
+      "es": "Radioafición",
+      "en": "Amateur Radio"
+    },
+    {
+      "es": "Electrónica",
+      "en": "Electronics"
+    }
+  ],
+  "newsMediaItems": [
+    {
+      "id": "news-1798500889641",
+      "titleEs": "Contacto radial con Astronauta - ARISS",
+      "titleEn": "Astronaut Radio Contact - Ariss",
+      "outlet": "9 News Colorado",
+      "date": "2025-07-10",
+      "youtubeUrl": "https://youtu.be/B-8vFVnK66Q",
+      "links": [],
+      "summaryEs": "",
+      "summaryEn": ""
+    }
+  ],
+  "customLinks": []
+}
