@@ -19,7 +19,7 @@
       "roleEs": "Experiencia en Educación Tecnológica",
       "roleEn": "Technology Education Experience",
       "org": "TUMO Buenos Aires",
-      "period": "Completar fechas / Add dates",
+      "period": "",
       "descEs": "Participación en programas de formación tecnológica y aprendizaje práctico.",
       "descEn": "Involvement in hands-on technology education and youth learning programs."
     },
@@ -28,7 +28,7 @@
       "roleEs": "Liderazgo y Coordinación de Capítulos",
       "roleEn": "Branch Leadership & Chapter Coordination",
       "org": "IEEE Student Branch — UBA (FIUBA)",
-      "period": "Completar fechas / Add dates",
+      "period": "",
       "descEs": "Coordinación de iniciativas estudiantiles y capítulos técnicos (AP-S, BTS, ComSoc, Computer Society, EPS, MTT-S, PES), con proyección hacia IEEE Global.",
       "descEn": "Coordination of student initiatives and technical chapters (AP-S, BTS, ComSoc, Computer Society, EPS, MTT-S, PES), with an outlook toward IEEE Global roles."
     },
@@ -62,47 +62,30 @@
       "descEn": "Promoting amateur radio and welcoming newcomers."
     }
   ],
-  "honorsItems": [
-    {
-      "id": "honor-sample",
-      "titleEs": "Ejemplo de reconocimiento (editable o eliminable)",
-      "titleEn": "Sample recognition (editable or removable)",
-      "issuer": "Institución / Organization",
-      "year": "2026",
-      "descEs": "Usá el botón «Agregar reconocimiento» para listar premios, becas o distinciones reales.",
-      "descEn": "Use 'Add honor' to list your real awards, scholarships, or distinctions."
-    }
-  ],
+  "honorsItems": [],
   "hobbies": [
-    "Filatelia / Philately",
-    "Radioafición / Amateur Radio",
-    "Electrónica / Electronics"
-  ],
-  "newsMediaItems": [
     {
-      "id": "news-sample",
-      "titleEs": "Ejemplo: entrevista o video embebido de YouTube",
-      "titleEn": "Example: interview or embedded YouTube video",
-      "outlet": "Medio de ejemplo",
-      "date": "2026-12-28",
-      "youtubeUrl": "",
-      "links": [
-        {
-          "label": "Ejemplo de enlace",
-          "url": "https://francochioato.com.ar"
-        }
-      ],
-      "summaryEs": "Podés pegar cualquier link de YouTube para embeber el video directamente en la tarjeta y sumar uno o varios chips a medios externos.",
-      "summaryEn": "Paste any YouTube URL to embed the video directly in the card, plus one or more external media link chips."
+      "es": "Filatelia",
+      "en": "Philately"
+    },
+    {
+      "es": "Radioafición",
+      "en": "Amateur Radio"
+    },
+    {
+      "es": "Electrónica",
+      "en": "Electronics"
     }
   ],
+  "newsMediaItems": [],
   "customLinks": [
     {
       "id": "lnk-proyecto",
-      "labelEs": "Ejemplo de redirección (/proyecto)",
-      "labelEn": "Example redirect (/proyecto)",
+      "labelEs": "Proyecto destacado",
+      "labelEn": "Featured Project",
       "url": "https://github.com/",
-      "slug": "proyecto"
+      "slug": "proyecto",
+      "isPublic": false
     }
   ]
 }

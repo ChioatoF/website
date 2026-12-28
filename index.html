@@ -71,7 +71,7 @@
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-signal-500/20 selection:text-navy-900">
 
-  <!-- Redirect Overlay (when visiting #/slug or ?to=slug) -->
+  <!-- Redirect Overlay (when visiting ?to=slug or #/slug) -->
   <div id="redirect-banner" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-navy-950 p-6 text-white">
     <div class="w-full max-w-md rounded-2xl border border-white/10 bg-navy-900 p-6 text-center shadow-2xl">
       <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-signal-500/15 text-signal-400">
@@ -81,7 +81,7 @@
       <p id="redirect-url-text" class="mt-2 break-all text-xs text-slate-400"></p>
       <div class="mt-5 flex justify-center gap-3">
         <a id="redirect-go-link" href="#inicio" class="rounded-xl bg-signal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-signal-500">Ir ahora</a>
-        <button id="redirect-cancel-btn" type="button" class="rounded-xl border border-white/15 px-4 py-2 text-sm font-medium text-slate-200 hover:bg-white/10">Volver al inicio</button>
+        <button id="redirect-cancel-btn" type="button" class="rounded-xl border border-white/15 px-4 py-2 text-sm font-medium text-slate-200 hover:bg-white/10">Volver</button>
       </div>
     </div>
   </div>
@@ -102,13 +102,13 @@
         <a href="#cv" data-i18n="nav_cv" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-navy-900">CV</a>
         <a href="#voluntariado" data-i18n="nav_vol" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-navy-900">Voluntariado</a>
         <a href="#honors" data-i18n="nav_honors" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-navy-900">Honors</a>
-        <a href="#news-media" data-i18n="nav_news" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-navy-900">News/Media</a>
+        <a href="#news-media" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-navy-900">News/Media</a>
         <a href="#links" data-i18n="nav_links" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-navy-900">Links</a>
         <a href="#contacto" data-i18n="nav_contact" class="ml-1.5 inline-flex items-center gap-1.5 rounded-lg bg-navy-900 px-3 py-2 text-sm font-medium text-white hover:bg-navy-800">Contacto</a>
       </nav>
 
       <div class="flex shrink-0 items-center gap-2">
-        <!-- Language Switcher: AR/ES & US/EN with crisp inline SVG flags -->
+        <!-- Language Switcher: AR/ES & US/EN -->
         <div class="inline-flex items-center rounded-xl border border-slate-200 bg-slate-100 p-0.5" role="group" aria-label="Idioma / Language">
           <button id="lang-es-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition" aria-pressed="true" title="Español (Argentina)">
             <svg class="h-3.5 w-5 rounded-[2px] shadow-sm ring-1 ring-black/10" viewBox="0 0 24 16" aria-hidden="true">
@@ -151,7 +151,7 @@
         <a href="#cv" data-i18n="nav_cv" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">CV</a>
         <a href="#voluntariado" data-i18n="nav_vol" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">Voluntariado</a>
         <a href="#honors" data-i18n="nav_honors" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">Honors</a>
-        <a href="#news-media" data-i18n="nav_news" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">News/Media</a>
+        <a href="#news-media" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">News/Media</a>
         <a href="#links" data-i18n="nav_links" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">Links</a>
         <a href="#contacto" data-i18n="nav_contact" class="mobile-nav-link rounded-lg bg-navy-900 px-3 py-2 text-center text-sm font-medium text-white">Contacto</a>
       </div>
@@ -187,7 +187,6 @@
             Estudiante de ingeniería en la Universidad de Buenos Aires (FIUBA), activo en IEEE (Rama UBA y proyección global), educación tecnológica (TUMO Buenos Aires y UTDT) y radioafición.
           </p>
 
-          <!-- Primary CTAs -->
           <div class="mt-8 flex flex-wrap items-center gap-3">
             <a href="#cv" class="inline-flex items-center gap-2 rounded-xl bg-signal-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-signal-500">
               <i data-lucide="file-text" class="h-4 w-4"></i>
@@ -203,7 +202,6 @@
             </a>
           </div>
 
-          <!-- Social Links (Instagram & LinkedIn with official-style logos) -->
           <div class="mt-8 flex flex-wrap items-center gap-3 border-t border-white/10 pt-6">
             <a id="hero-ig-link" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white transition hover:border-pink-400/50 hover:bg-white/10">
               <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -223,7 +221,7 @@
       </div>
     </section>
 
-    <!-- Focus Section: Electronics, IEEE, Education -->
+    <!-- Focus Section -->
     <section id="enfoque" class="border-b border-slate-200 bg-white py-16 sm:py-20">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="max-w-2xl">
@@ -268,7 +266,7 @@
       </div>
     </section>
 
-    <!-- Dedicated Amateur Radio Section -->
+    <!-- Amateur Radio Section -->
     <section id="radio" class="border-b border-slate-200 bg-navy-950 py-16 text-white sm:py-20">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
@@ -307,7 +305,7 @@
       </div>
     </section>
 
-    <!-- CV Section -->
+    <!-- CV Section (Read-only public view) -->
     <section id="cv" class="border-b border-slate-200 bg-slate-50 py-16 sm:py-20">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="print-header mb-6 border-b border-slate-300 pb-4">
@@ -315,52 +313,18 @@
           <p class="text-sm text-slate-600">Buenos Aires, Argentina · <span id="print-email">tu-correo@ejemplo.com</span></p>
         </div>
 
-        <div class="no-print flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div class="no-print flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p data-i18n="cv_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-copper-600">Trayectoria</p>
             <h2 data-i18n="cv_title" class="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">Currículum Vitae</h2>
-            <p data-i18n="cv_desc" class="mt-2 text-sm text-slate-600">
-              Editable en español e inglés. Podés imprimir en PDF o adjuntar tu archivo CV en PDF.
-            </p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="open-cv-modal-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-navy-800">
-              <i data-lucide="plus" class="h-4 w-4"></i>
-              <span data-i18n="cv_add_btn">Agregar ítem</span>
-            </button>
-            <button id="print-cv-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
-              <i data-lucide="printer" class="h-4 w-4"></i>
-              <span data-i18n="cv_print_btn">Imprimir / PDF</span>
-            </button>
-          </div>
+          <button id="print-cv-btn" type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
+            <i data-lucide="printer" class="h-4 w-4"></i>
+            <span data-i18n="cv_print_btn">Imprimir / PDF</span>
+          </button>
         </div>
 
-        <!-- Optional PDF preview -->
-        <div class="no-print mt-6 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div class="flex min-w-0 items-center gap-3">
-            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-signal-500/10 text-signal-600">
-              <i data-lucide="file-up" class="h-5 w-5"></i>
-            </div>
-            <div class="min-w-0">
-              <p id="cv-pdf-status-title" data-i18n="cv_pdf_title" class="truncate text-sm font-semibold text-navy-900">Adjuntar CV en PDF (opcional)</p>
-              <p id="cv-pdf-status-sub" data-i18n="cv_pdf_sub" class="truncate text-xs text-slate-500">Cargá tu PDF local para abrirlo en esta sesión o subilo como cv.pdf en GitHub Pages.</p>
-            </div>
-          </div>
-          <div class="flex shrink-0 flex-wrap items-center gap-2">
-            <label for="cv-pdf-input" class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100">
-              <i data-lucide="upload" class="h-3.5 w-3.5"></i>
-              <span data-i18n="cv_pdf_choose">Elegir PDF</span>
-            </label>
-            <input id="cv-pdf-input" type="file" accept="application/pdf" class="hidden" />
-            <a id="cv-pdf-open-link" href="#cv" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 rounded-lg bg-signal-600 px-3 py-2 text-xs font-medium text-white hover:bg-signal-500">
-              <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
-              <span data-i18n="cv_pdf_open">Abrir PDF</span>
-            </a>
-            <button id="cv-pdf-remove-btn" type="button" class="hidden inline-flex items-center gap-1 rounded-lg border border-rose-200 px-2.5 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50" data-i18n="btn_remove">Quitar</button>
-          </div>
-        </div>
-
-        <div class="print-reset mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+        <div class="print-reset mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
           <div id="cv-list" class="space-y-4"></div>
 
           <div class="mt-8 grid gap-6 border-t border-slate-200 pt-6 sm:grid-cols-2">
@@ -395,18 +359,9 @@
     <!-- Volunteering Section -->
     <section id="voluntariado" class="border-b border-slate-200 bg-white py-16 sm:py-20">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p data-i18n="vol_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-signal-600">Comunidad</p>
-            <h2 data-i18n="vol_title" class="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">Voluntariado</h2>
-            <p data-i18n="vol_desc" class="mt-2 text-sm text-slate-600">Espacios, iniciativas comunitarias y proyectos solidarios o institucionales.</p>
-          </div>
-          <button id="open-vol-modal-btn" type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-navy-800">
-            <i data-lucide="plus" class="h-4 w-4"></i>
-            <span data-i18n="vol_add_btn">Agregar voluntariado</span>
-          </button>
-        </div>
-
+        <p data-i18n="vol_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-signal-600">Comunidad</p>
+        <h2 data-i18n="vol_title" class="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">Voluntariado</h2>
+        <p data-i18n="vol_desc" class="mt-2 text-sm text-slate-600">Espacios, iniciativas comunitarias y proyectos solidarios o institucionales.</p>
         <div id="vol-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
       </div>
     </section>
@@ -414,126 +369,52 @@
     <!-- Honors & Recognitions Section -->
     <section id="honors" class="border-b border-slate-200 bg-slate-50 py-16 sm:py-20">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p data-i18n="honors_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-copper-600">Distinciones</p>
-            <h2 data-i18n="honors_title" class="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">Honors / Reconocimientos</h2>
-            <p data-i18n="honors_desc" class="mt-2 text-sm text-slate-600">Premios, becas, menciones y reconocimientos destacados.</p>
-          </div>
-          <button id="open-honor-modal-btn" type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-navy-800">
-            <i data-lucide="award" class="h-4 w-4"></i>
-            <span data-i18n="honors_add_btn">Agregar reconocimiento</span>
-          </button>
-        </div>
-
+        <p data-i18n="honors_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-copper-600">Distinciones</p>
+        <h2 data-i18n="honors_title" class="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">Honors / Reconocimientos</h2>
+        <p data-i18n="honors_desc" class="mt-2 text-sm text-slate-600">Premios, becas, menciones y reconocimientos destacados.</p>
         <div id="honors-list" class="mt-8 grid gap-4 sm:grid-cols-2"></div>
       </div>
     </section>
 
-    <!-- Hobbies / Interests Section (Compact) -->
+    <!-- Hobbies / Interests Section -->
     <section id="hobbies" class="border-b border-slate-200 bg-white py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 data-i18n="hobbies_title" class="text-xl font-bold tracking-tight text-navy-900 sm:text-2xl">Hobbies / Intereses</h2>
-            <p data-i18n="hobbies_desc" class="mt-1 text-sm text-slate-600">Pasatiempos e intereses personales fuera del aula y el laboratorio.</p>
-          </div>
-          <form id="hobby-add-form" class="flex w-full gap-2 sm:w-auto">
-            <input id="hobby-input" type="text" data-i18n-placeholder="hobbies_placeholder" placeholder="Agregar hobby (ej. Fotografía)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm focus:border-signal-600 focus:bg-white focus:outline-none sm:w-64" />
-            <button type="submit" class="inline-flex shrink-0 items-center gap-1 rounded-xl bg-signal-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-signal-500">
-              <i data-lucide="plus" class="h-4 w-4"></i>
-              <span data-i18n="btn_add">Sumar</span>
-            </button>
-          </form>
-        </div>
-
+        <h2 data-i18n="hobbies_title" class="text-xl font-bold tracking-tight text-navy-900 sm:text-2xl">Hobbies / Intereses</h2>
+        <p data-i18n="hobbies_desc" class="mt-1 text-sm text-slate-600">Pasatiempos e intereses personales fuera del aula y el laboratorio.</p>
         <div id="hobbies-list" class="mt-6 flex flex-wrap gap-2.5"></div>
       </div>
     </section>
 
-    <!-- News/Media Section (Uncategorized + YouTube embeds + External links) -->
+    <!-- News/Media Section -->
     <section id="news-media" class="border-b border-slate-200 bg-slate-50 py-16 sm:py-20">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p data-i18n="news_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-signal-600">Prensa y Videos</p>
-            <h2 class="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">News/Media</h2>
-            <p data-i18n="news_desc" class="mt-2 max-w-2xl text-sm text-slate-600">
-              Listado directo sin categorías: agregá notas, entrevistas, videos embebidos de YouTube y enlaces a medios externos.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="open-news-modal-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-signal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-signal-500">
-              <i data-lucide="plus" class="h-4 w-4"></i>
-              <span data-i18n="news_add_btn">Agregar item</span>
-            </button>
-            <button id="export-data-top-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
-              <i data-lucide="download" class="h-4 w-4"></i>
-              <span data-i18n="btn_export">Exportar data.json</span>
-            </button>
-            <label for="import-data-input" class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
-              <i data-lucide="upload" class="h-4 w-4"></i>
-              <span data-i18n="btn_import">Importar</span>
-            </label>
-            <input id="import-data-input" type="file" accept="application/json,.json" class="hidden" />
-          </div>
-        </div>
-
+        <p data-i18n="news_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-signal-600">Prensa y Videos</p>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">News/Media</h2>
         <div id="news-grid" class="mt-8 grid gap-6 md:grid-cols-2"></div>
       </div>
     </section>
 
-    <!-- Links / Linktree + Custom Redirects Section -->
+    <!-- Links Section (Public links only) -->
     <section id="links" class="border-b border-slate-200 bg-white py-16 sm:py-20">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p data-i18n="links_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-copper-600">Accesos rápidos</p>
-            <h2 data-i18n="links_title" class="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">Links &amp; Redirecciones</h2>
-            <p data-i18n="links_desc" class="mt-2 max-w-2xl text-sm text-slate-600">
-              Agregá enlaces tipo Linktree y creá atajos tipo <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-navy-900">francochioato.com.ar/proyecto</code> para redirigir a donde quieras en GitHub Pages.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="open-link-modal-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-navy-800">
-              <i data-lucide="plus" class="h-4 w-4"></i>
-              <span data-i18n="links_add_btn">Agregar link / redirect</span>
-            </button>
-            <button id="edit-social-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
-              <i data-lucide="settings" class="h-4 w-4"></i>
-              <span data-i18n="links_social_btn">Instagram / LinkedIn</span>
-            </button>
-          </div>
-        </div>
-
+        <p data-i18n="links_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-copper-600">Accesos rápidos</p>
+        <h2 data-i18n="links_title" class="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">Links</h2>
         <div id="links-grid" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
       </div>
     </section>
 
-    <!-- Contact Section (100% Static: Copy Email + mailto + Socials) -->
+    <!-- Contact Section (100% Static) -->
     <section id="contacto" class="bg-navy-950 py-16 text-white sm:py-20">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="mx-auto max-w-2xl text-center">
           <p data-i18n="contact_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-copper-400">Contacto directo</p>
           <h2 data-i18n="contact_title" class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Hablemos por correo</h2>
           <p data-i18n="contact_desc" class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-            Página 100% estática, sin servicios externos. Copiá mi correo electrónico o abrí directamente tu aplicación de mail.
+            Copiá mi correo electrónico o abrí directamente tu aplicación de mail.
           </p>
 
           <div class="mt-8 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm sm:p-8">
-            <div class="flex items-center justify-center gap-3">
-              <p id="display-email" class="break-all text-xl font-bold text-white sm:text-2xl">tu-correo@ejemplo.com</p>
-              <button id="edit-email-toggle-btn" type="button" class="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white" title="Editar correo">
-                <i data-lucide="pencil" class="h-4 w-4"></i>
-              </button>
-            </div>
-
-            <div id="edit-email-box" class="mx-auto mt-4 hidden max-w-sm">
-              <div class="flex gap-2">
-                <input id="config-email-input" type="email" placeholder="nombre@dominio.com" class="w-full rounded-xl border border-white/20 bg-navy-900 px-3.5 py-2 text-sm text-white placeholder:text-slate-400 focus:border-signal-400 focus:outline-none" />
-                <button id="save-email-btn" type="button" class="shrink-0 rounded-xl bg-signal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-signal-500" data-i18n="btn_save">Guardar</button>
-              </div>
-            </div>
+            <p id="display-email" class="break-all text-xl font-bold text-white sm:text-2xl">tu-correo@ejemplo.com</p>
 
             <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
               <button id="copy-email-btn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20">
@@ -542,11 +423,11 @@
               </button>
               <a id="direct-mailto-link" href="mailto:tu-correo@ejemplo.com" class="inline-flex items-center gap-2 rounded-xl bg-signal-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-signal-500">
                 <i data-lucide="mail" class="h-4 w-4"></i>
-                <span data-i18n="contact_mailto_btn">Enviar correo (mailto)</span>
+                <span data-i18n="contact_mailto_btn">Enviar correo</span>
               </a>
             </div>
 
-            <div class="mt-6 flex flex-wrap items-center justify-center gap-4 border-t border-white/10 pt-5">
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-5 border-t border-white/10 pt-5">
               <a id="contact-ig-link" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 transition hover:text-white">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
@@ -566,7 +447,7 @@
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Clean Public Footer (NO admin link, NO export/import, NO GitHub Pages guide) -->
   <footer class="border-t border-white/10 bg-navy-950 py-6 text-slate-400">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs sm:flex-row sm:px-6">
       <p>&copy; <span id="footer-year">2026</span> Franco Chioato · Buenos Aires, Argentina.</p>
@@ -575,301 +456,16 @@
         <a href="#cv" data-i18n="nav_cv" class="hover:text-white">CV</a>
         <a href="#news-media" class="hover:text-white">News/Media</a>
         <a href="#links" data-i18n="nav_links" class="hover:text-white">Links</a>
-        <button id="export-data-footer-btn" type="button" class="text-signal-400 hover:text-signal-300" data-i18n="btn_export">Exportar data.json</button>
-        <button id="open-ghpages-modal-btn" type="button" class="text-copper-400 hover:text-white">GitHub Pages</button>
+        <a href="#contacto" data-i18n="nav_contact" class="hover:text-white">Contacto</a>
       </div>
     </div>
   </footer>
-
-  <!-- Modal: CV Item -->
-  <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
-    <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-        <h3 id="cv-modal-title" class="text-lg font-bold text-navy-900">Ítem del CV</h3>
-        <button data-close-modal="cv-modal" type="button" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
-      </div>
-      <form id="cv-form" class="mt-4 space-y-3.5" novalidate>
-        <input id="cv-id-input" type="hidden" />
-        <div class="grid gap-3 sm:grid-cols-2">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700">Rol / Título (ES) *</label>
-            <input id="cv-role-es" type="text" required class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700">Role / Title (EN)</label>
-            <input id="cv-role-en" type="text" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-          </div>
-        </div>
-        <div class="grid gap-3 sm:grid-cols-2">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700">Institución *</label>
-            <input id="cv-org-input" type="text" required class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700">Período / Period</label>
-            <input id="cv-period-input" type="text" placeholder="2025 – Actualidad" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700">Descripción (ES)</label>
-          <textarea id="cv-desc-es" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none"></textarea>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700">Description (EN)</label>
-          <textarea id="cv-desc-en" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none"></textarea>
-        </div>
-        <div class="flex justify-end gap-2 border-t border-slate-200 pt-3">
-          <button data-close-modal="cv-modal" type="button" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="btn_cancel">Cancelar</button>
-          <button type="submit" class="rounded-xl bg-navy-900 px-5 py-2 text-sm font-semibold text-white hover:bg-navy-800" data-i18n="btn_save">Guardar</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal: Volunteering -->
-  <div id="vol-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
-    <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-        <h3 class="text-lg font-bold text-navy-900" data-i18n="vol_modal_title">Voluntariado</h3>
-        <button data-close-modal="vol-modal" type="button" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
-      </div>
-      <form id="vol-form" class="mt-4 space-y-3.5" novalidate>
-        <input id="vol-id-input" type="hidden" />
-        <div class="grid gap-3 sm:grid-cols-2">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700">Título (ES) *</label>
-            <input id="vol-title-es" type="text" required class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700">Title (EN)</label>
-            <input id="vol-title-en" type="text" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-          </div>
-        </div>
-        <div class="grid gap-3 sm:grid-cols-2">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700">Organización *</label>
-            <input id="vol-org-input" type="text" required class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700">Período / Period</label>
-            <input id="vol-period-input" type="text" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700">Descripción (ES)</label>
-          <textarea id="vol-desc-es" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none"></textarea>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700">Description (EN)</label>
-          <textarea id="vol-desc-en" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none"></textarea>
-        </div>
-        <div class="flex justify-end gap-2 border-t border-slate-200 pt-3">
-          <button data-close-modal="vol-modal" type="button" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="btn_cancel">Cancelar</button>
-          <button type="submit" class="rounded-xl bg-navy-900 px-5 py-2 text-sm font-semibold text-white hover:bg-navy-800" data-i18n="btn_save">Guardar</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal: Honors -->
-  <div id="honor-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
-    <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-        <h3 class="text-lg font-bold text-navy-900" data-i18n="honors_modal_title">Honor / Reconocimiento</h3>
-        <button data-close-modal="honor-modal" type="button" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
-      </div>
-      <form id="honor-form" class="mt-4 space-y-3.5" novalidate>
-        <input id="honor-id-input" type="hidden" />
-        <div class="grid gap-3 sm:grid-cols-2">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700">Título (ES) *</label>
-            <input id="honor-title-es" type="text" required class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700">Title (EN)</label>
-            <input id="honor-title-en" type="text" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-          </div>
-        </div>
-        <div class="grid gap-3 sm:grid-cols-2">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700">Otorgado por / Issuer</label>
-            <input id="honor-issuer-input" type="text" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700">Año / Year</label>
-            <input id="honor-year-input" type="text" placeholder="2026" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700">Detalle (ES)</label>
-          <textarea id="honor-desc-es" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none"></textarea>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700">Detail (EN)</label>
-          <textarea id="honor-desc-en" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none"></textarea>
-        </div>
-        <div class="flex justify-end gap-2 border-t border-slate-200 pt-3">
-          <button data-close-modal="honor-modal" type="button" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="btn_cancel">Cancelar</button>
-          <button type="submit" class="rounded-xl bg-navy-900 px-5 py-2 text-sm font-semibold text-white hover:bg-navy-800" data-i18n="btn_save">Guardar</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal: News/Media (YouTube embed + External Links, NO categories) -->
-  <div id="news-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
-    <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-        <h3 class="text-lg font-bold text-navy-900">News/Media</h3>
-        <button data-close-modal="news-modal" type="button" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
-      </div>
-      <form id="news-form" class="mt-4 space-y-3.5" novalidate>
-        <input id="news-id-input" type="hidden" />
-        <div class="grid gap-3 sm:grid-cols-2">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700">Título (ES) *</label>
-            <input id="news-title-es" type="text" required class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700">Title (EN)</label>
-            <input id="news-title-en" type="text" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-          </div>
-        </div>
-        <div class="grid gap-3 sm:grid-cols-2">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700">Medio / Fuente</label>
-            <input id="news-outlet-input" type="text" placeholder="Ej. Canal / Radio / Diario" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700">Fecha / Date</label>
-            <input id="news-date-input" type="date" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700">URL de YouTube para embeber (opcional)</label>
-          <input id="news-youtube-input" type="url" placeholder="https://www.youtube.com/watch?v=... o https://youtu.be/..." class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700">Enlaces externos (uno por línea: Etiqueta | https://...)</label>
-          <textarea id="news-links-input" rows="2" placeholder="Ver nota | https://ejemplo.com/nota" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-mono focus:bg-white focus:outline-none"></textarea>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700">Resumen (ES)</label>
-          <textarea id="news-summary-es" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none"></textarea>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700">Summary (EN)</label>
-          <textarea id="news-summary-en" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none"></textarea>
-        </div>
-        <div class="flex justify-end gap-2 border-t border-slate-200 pt-3">
-          <button data-close-modal="news-modal" type="button" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="btn_cancel">Cancelar</button>
-          <button type="submit" class="rounded-xl bg-signal-600 px-5 py-2 text-sm font-semibold text-white hover:bg-signal-500" data-i18n="btn_save">Guardar</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal: Link / Custom Redirect -->
-  <div id="link-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
-    <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-        <h3 class="text-lg font-bold text-navy-900" data-i18n="links_modal_title">Link / Redirección</h3>
-        <button data-close-modal="link-modal" type="button" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
-      </div>
-      <form id="link-form" class="mt-4 space-y-3.5" novalidate>
-        <input id="link-id-input" type="hidden" />
-        <div class="grid gap-3 sm:grid-cols-2">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700">Nombre (ES) *</label>
-            <input id="link-label-es" type="text" required placeholder="Ej. Mi Proyecto" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700">Label (EN)</label>
-            <input id="link-label-en" type="text" placeholder="e.g. My Project" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700">URL de destino *</label>
-          <input id="link-url-input" type="url" required placeholder="https://..." class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700">Slug corto (opcional — para francochioato.com.ar/slug)</label>
-          <input id="link-slug-input" type="text" placeholder="proyecto" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-mono focus:bg-white focus:outline-none" />
-          <p class="mt-1 text-[11px] text-slate-500">Solo letras minúsculas, números y guiones. Funciona con <code class="rounded bg-slate-100 px-1">404.html</code> en GitHub Pages o descargando su archivo redirect HTML.</p>
-        </div>
-        <div class="flex justify-end gap-2 border-t border-slate-200 pt-3">
-          <button data-close-modal="link-modal" type="button" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="btn_cancel">Cancelar</button>
-          <button type="submit" class="rounded-xl bg-navy-900 px-5 py-2 text-sm font-semibold text-white hover:bg-navy-800" data-i18n="btn_save">Guardar</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal: Edit Social Links -->
-  <div id="social-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
-    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-        <h3 class="text-lg font-bold text-navy-900">Instagram &amp; LinkedIn</h3>
-        <button data-close-modal="social-modal" type="button" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
-      </div>
-      <form id="social-form" class="mt-4 space-y-3.5" novalidate>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700">Instagram URL</label>
-          <input id="social-ig-input" type="url" placeholder="https://instagram.com/tu_usuario" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700">LinkedIn URL</label>
-          <input id="social-li-input" type="url" placeholder="https://linkedin.com/in/tu_usuario" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
-        </div>
-        <div class="flex justify-end gap-2 border-t border-slate-200 pt-3">
-          <button data-close-modal="social-modal" type="button" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="btn_cancel">Cancelar</button>
-          <button type="submit" class="rounded-xl bg-navy-900 px-5 py-2 text-sm font-semibold text-white hover:bg-navy-800" data-i18n="btn_save">Guardar</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal: GitHub Pages Guide -->
-  <div id="ghpages-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
-    <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-        <h3 class="text-lg font-bold text-navy-900">GitHub Pages + francochioato.com.ar</h3>
-        <button data-close-modal="ghpages-modal" type="button" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
-      </div>
-      <div class="mt-4 space-y-3 text-sm leading-relaxed text-slate-600">
-        <p>100% estática, sin backend ni servicios de terceros.</p>
-        <ol class="list-decimal space-y-2 pl-5">
-          <li>Subí <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">index.html</code>, <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">404.html</code>, <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">data.json</code> y <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">.nojekyll</code> a la rama <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">main</code>.</li>
-          <li>Para dominio propio (<code class="rounded bg-slate-100 px-1 py-0.5 text-xs">francochioato.com.ar</code>), agregá un archivo <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">CNAME</code> con ese dominio y configurá los registros DNS.</li>
-          <li>Para actualizar CV, Voluntariado, Honors, News/Media, Hobbies o Links para todos los visitantes: editá acá, apretá <strong>Exportar data.json</strong> y reemplazá el archivo en tu repo.</li>
-          <li>Los atajos <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">/proyecto</code> funcionan automáticamente mediante <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">404.html</code> + <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">data.json</code> (y también podés descargar el HTML de redirect directo desde cada tarjeta).</li>
-        </ol>
-      </div>
-      <div class="mt-5 flex justify-end border-t border-slate-200 pt-3">
-        <button data-close-modal="ghpages-modal" type="button" class="rounded-xl bg-navy-900 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-800">OK</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Confirmation Modal -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
-    <div class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl">
-      <h3 id="confirm-title" class="text-base font-bold text-navy-900">¿Eliminar?</h3>
-      <p id="confirm-desc" class="mt-2 text-sm text-slate-600"></p>
-      <div class="mt-5 flex justify-end gap-2">
-        <button id="confirm-cancel-btn" type="button" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="btn_cancel">Cancelar</button>
-        <button id="confirm-ok-btn" type="button" class="rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-500" data-i18n="btn_delete">Eliminar</button>
-      </div>
-    </div>
-  </div>
 
   <!-- Toast -->
   <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-navy-900 px-4 py-3 text-sm font-medium text-white shadow-lg ring-1 ring-white/10"></div>
 
   <script>
     (() => {
-      const STORAGE_KEY = 'fc_landing_v3_state';
-
       const I18N = {
         es: {
           nav_home: 'Inicio',
@@ -878,7 +474,6 @@
           nav_cv: 'CV',
           nav_vol: 'Voluntariado',
           nav_honors: 'Honors',
-          nav_news: 'News/Media',
           nav_links: 'Links',
           nav_contact: 'Contacto',
           hero_badge: 'FIUBA · UBA · Buenos Aires, Argentina',
@@ -907,13 +502,7 @@
           radio_c3_desc: 'Participación institucional y seguimiento de gestiones administrativas vinculadas a licencias y permisos (IARP).',
           cv_eyebrow: 'Trayectoria',
           cv_title: 'Currículum Vitae',
-          cv_desc: 'Editable en español e inglés. Podés imprimir en PDF o adjuntar tu archivo CV en PDF.',
-          cv_add_btn: 'Agregar ítem',
           cv_print_btn: 'Imprimir / PDF',
-          cv_pdf_title: 'Adjuntar CV en PDF (opcional)',
-          cv_pdf_sub: 'Cargá tu PDF local para abrirlo en esta sesión o subilo como cv.pdf en GitHub Pages.',
-          cv_pdf_choose: 'Elegir PDF',
-          cv_pdf_open: 'Abrir PDF',
           cv_langs_heading: 'Idiomas',
           lang_es_name: 'Español',
           lang_es_level: 'Nativo',
@@ -923,42 +512,22 @@
           vol_eyebrow: 'Comunidad',
           vol_title: 'Voluntariado',
           vol_desc: 'Espacios, iniciativas comunitarias y proyectos solidarios o institucionales.',
-          vol_add_btn: 'Agregar voluntariado',
-          vol_modal_title: 'Voluntariado',
           honors_eyebrow: 'Distinciones',
           honors_title: 'Honors / Reconocimientos',
           honors_desc: 'Premios, becas, menciones y reconocimientos destacados.',
-          honors_add_btn: 'Agregar reconocimiento',
-          honors_modal_title: 'Honor / Reconocimiento',
           hobbies_title: 'Hobbies / Intereses',
           hobbies_desc: 'Pasatiempos e intereses personales fuera del aula y el laboratorio.',
-          hobbies_placeholder: 'Agregar hobby (ej. Fotografía)',
           news_eyebrow: 'Prensa y Videos',
-          news_desc: 'Listado directo sin categorías: agregá notas, entrevistas, videos embebidos de YouTube y enlaces a medios externos.',
-          news_add_btn: 'Agregar item',
           links_eyebrow: 'Accesos rápidos',
-          links_title: 'Links & Redirecciones',
-          links_desc: 'Agregá enlaces tipo Linktree y creá atajos tipo francochioato.com.ar/proyecto para redirigir a donde quieras en GitHub Pages.',
-          links_add_btn: 'Agregar link / redirect',
-          links_social_btn: 'Instagram / LinkedIn',
-          links_modal_title: 'Link / Redirección',
+          links_title: 'Links',
           contact_eyebrow: 'Contacto directo',
           contact_title: 'Hablemos por correo',
-          contact_desc: 'Página 100% estática, sin servicios externos. Copiá mi correo electrónico o abrí directamente tu aplicación de mail.',
+          contact_desc: 'Copiá mi correo electrónico o abrí directamente tu aplicación de mail.',
           contact_copy_btn: 'Copiar correo',
-          contact_mailto_btn: 'Enviar correo (mailto)',
-          btn_add: 'Sumar',
-          btn_save: 'Guardar',
-          btn_cancel: 'Cancelar',
-          btn_delete: 'Eliminar',
-          btn_remove: 'Quitar',
-          btn_export: 'Exportar data.json',
-          btn_import: 'Importar',
-          empty_generic: 'Todavía no hay elementos cargados.',
+          contact_mailto_btn: 'Enviar correo',
+          empty_generic: 'Próximamente.',
           toast_copied: 'Correo copiado al portapapeles.',
-          toast_saved: 'Guardado.',
-          toast_exported: 'data.json descargado.',
-          toast_imported: 'data.json importado correctamente.',
+          open_link: 'Abrir',
         },
         en: {
           nav_home: 'Home',
@@ -967,7 +536,6 @@
           nav_cv: 'CV',
           nav_vol: 'Volunteering',
           nav_honors: 'Honors',
-          nav_news: 'News/Media',
           nav_links: 'Links',
           nav_contact: 'Contact',
           hero_badge: 'FIUBA · UBA · Buenos Aires, Argentina',
@@ -996,13 +564,7 @@
           radio_c3_desc: 'Institutional involvement and administrative follow-up related to licenses and permits (IARP).',
           cv_eyebrow: 'Background',
           cv_title: 'Curriculum Vitae',
-          cv_desc: 'Editable in both Spanish and English. Print to PDF or attach your PDF resume.',
-          cv_add_btn: 'Add item',
           cv_print_btn: 'Print / PDF',
-          cv_pdf_title: 'Attach PDF CV (optional)',
-          cv_pdf_sub: 'Load a local PDF for this session or upload it as cv.pdf on GitHub Pages.',
-          cv_pdf_choose: 'Choose PDF',
-          cv_pdf_open: 'Open PDF',
           cv_langs_heading: 'Languages',
           lang_es_name: 'Spanish',
           lang_es_level: 'Native',
@@ -1012,42 +574,22 @@
           vol_eyebrow: 'Community',
           vol_title: 'Volunteering',
           vol_desc: 'Community initiatives, leadership roles, and institutional contributions.',
-          vol_add_btn: 'Add volunteering',
-          vol_modal_title: 'Volunteering',
           honors_eyebrow: 'Distinctions',
           honors_title: 'Honors / Recognitions',
           honors_desc: 'Awards, scholarships, mentions, and notable recognitions.',
-          honors_add_btn: 'Add honor',
-          honors_modal_title: 'Honor / Recognition',
           hobbies_title: 'Hobbies / Interests',
           hobbies_desc: 'Personal pastimes and interests outside the classroom and lab.',
-          hobbies_placeholder: 'Add hobby (e.g. Photography)',
           news_eyebrow: 'Press & Video',
-          news_desc: 'Uncategorized feed: add articles, interviews, embedded YouTube videos, and external media links.',
-          news_add_btn: 'Add item',
           links_eyebrow: 'Quick Access',
-          links_title: 'Links & Redirects',
-          links_desc: 'Add Linktree-style links and create short redirects like francochioato.com.ar/proyecto hosted on GitHub Pages.',
-          links_add_btn: 'Add link / redirect',
-          links_social_btn: 'Instagram / LinkedIn',
-          links_modal_title: 'Link / Redirect',
+          links_title: 'Links',
           contact_eyebrow: 'Direct Contact',
           contact_title: 'Get in touch by email',
-          contact_desc: '100% static page with no external services. Copy my email address or launch your mail app directly.',
+          contact_desc: 'Copy my email address or launch your mail app directly.',
           contact_copy_btn: 'Copy email',
-          contact_mailto_btn: 'Send email (mailto)',
-          btn_add: 'Add',
-          btn_save: 'Save',
-          btn_cancel: 'Cancel',
-          btn_delete: 'Delete',
-          btn_remove: 'Remove',
-          btn_export: 'Export data.json',
-          btn_import: 'Import',
-          empty_generic: 'No items added yet.',
+          contact_mailto_btn: 'Send email',
+          empty_generic: 'Coming soon.',
           toast_copied: 'Email copied to clipboard.',
-          toast_saved: 'Saved.',
-          toast_exported: 'data.json downloaded.',
-          toast_imported: 'data.json imported successfully.',
+          open_link: 'Open',
         },
       };
 
@@ -1072,7 +614,7 @@
             roleEs: 'Experiencia en Educación Tecnológica',
             roleEn: 'Technology Education Experience',
             org: 'TUMO Buenos Aires',
-            period: 'Completar fechas / Add dates',
+            period: '',
             descEs: 'Participación en programas de formación tecnológica y aprendizaje práctico.',
             descEn: 'Involvement in hands-on technology education and youth learning programs.',
           },
@@ -1081,7 +623,7 @@
             roleEs: 'Liderazgo y Coordinación de Capítulos',
             roleEn: 'Branch Leadership & Chapter Coordination',
             org: 'IEEE Student Branch — UBA (FIUBA)',
-            period: 'Completar fechas / Add dates',
+            period: '',
             descEs: 'Coordinación de iniciativas estudiantiles y capítulos técnicos (AP-S, BTS, ComSoc, Computer Society, EPS, MTT-S, PES), con proyección hacia IEEE Global.',
             descEn: 'Coordination of student initiatives and technical chapters (AP-S, BTS, ComSoc, Computer Society, EPS, MTT-S, PES), with an outlook toward IEEE Global roles.',
           },
@@ -1115,66 +657,27 @@
             descEn: 'Promoting amateur radio and welcoming newcomers.',
           },
         ],
-        honorsItems: [
-          {
-            id: 'honor-sample',
-            titleEs: 'Ejemplo de reconocimiento (editable o eliminable)',
-            titleEn: 'Sample recognition (editable or removable)',
-            issuer: 'Institución / Organization',
-            year: '2026',
-            descEs: 'Usá el botón «Agregar reconocimiento» para listar premios, becas o distinciones reales.',
-            descEn: 'Use "Add honor" to list your real awards, scholarships, or distinctions.',
-          },
+        honorsItems: [],
+        hobbies: [
+          { es: 'Filatelia', en: 'Philately' },
+          { es: 'Radioafición', en: 'Amateur Radio' },
+          { es: 'Electrónica', en: 'Electronics' },
         ],
-        hobbies: ['Filatelia / Philately', 'Radioafición / Amateur Radio', 'Electrónica / Electronics'],
-        newsMediaItems: [
-          {
-            id: 'news-sample',
-            titleEs: 'Ejemplo: entrevista o video embebido de YouTube',
-            titleEn: 'Example: interview or embedded YouTube video',
-            outlet: 'Medio de ejemplo',
-            date: '2026-12-28',
-            youtubeUrl: '',
-            links: [{ label: 'Ejemplo de enlace', url: 'https://francochioato.com.ar' }],
-            summaryEs: 'Podés pegar cualquier link de YouTube para embeber el video directamente en la tarjeta y sumar uno o varios chips a medios externos.',
-            summaryEn: 'Paste any YouTube URL to embed the video directly in the card, plus one or more external media link chips.',
-          },
-        ],
+        newsMediaItems: [],
         customLinks: [
           {
             id: 'lnk-proyecto',
-            labelEs: 'Ejemplo de redirección (/proyecto)',
-            labelEn: 'Example redirect (/proyecto)',
+            labelEs: 'Proyecto destacado',
+            labelEn: 'Featured Project',
             url: 'https://github.com/',
             slug: 'proyecto',
+            isPublic: false,
           },
         ],
       };
 
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
-          const parsed = JSON.parse(raw);
-          return { ...JSON.parse(JSON.stringify(DEFAULT_DATA)), ...parsed };
-        } catch (err) {
-          return JSON.parse(JSON.stringify(DEFAULT_DATA));
-        }
-      }
-
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-        } catch (err) {
-          // ignore sandbox storage issues
-        }
-      }
-
-      let data = loadState();
+      let data = JSON.parse(JSON.stringify(DEFAULT_DATA));
       let lang = 'es';
-      let pdfObjectUrl = null;
-      let pendingConfirm = null;
-
       try {
         const savedLang = localStorage.getItem('fc_landing_lang');
         if (savedLang === 'en' || savedLang === 'es') lang = savedLang;
@@ -1199,21 +702,19 @@
       }
 
       function pickLang(esVal, enVal) {
-        if (lang === 'en') return (enVal && enVal.trim()) ? enVal : (esVal || '');
-        return (esVal && esVal.trim()) ? esVal : (enVal || '');
+        if (lang === 'en') return (enVal && String(enVal).trim()) ? enVal : (esVal || '');
+        return (esVal && String(esVal).trim()) ? esVal : (enVal || '');
+      }
+
+      function hobbyLabel(h) {
+        if (typeof h === 'string') return h;
+        if (h && typeof h === 'object') return pickLang(h.es, h.en);
+        return '';
       }
 
       function extractYoutubeId(url) {
-        const u = String(url || '').trim();
-        if (!u) return '';
-        const patterns = [
-          /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/,
-        ];
-        for (const p of patterns) {
-          const m = u.match(p);
-          if (m && m[1]) return m[1];
-        }
-        return '';
+        const m = String(url || '').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/);
+        return (m && m[1]) ? m[1] : '';
       }
 
       function formatDate(iso) {
@@ -1228,9 +729,7 @@
       }
 
       function refreshIcons() {
-        if (window.lucide && typeof window.lucide.createIcons === 'function') {
-          window.lucide.createIcons();
-        }
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
       }
 
       let toastTimer = null;
@@ -1239,7 +738,7 @@
         el.textContent = msg;
         el.classList.remove('hidden');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
       }
 
       function copyText(text, msg) {
@@ -1262,47 +761,10 @@
         document.body.removeChild(ta);
       }
 
-      // Modals
-      function openModal(id) {
-        const m = document.getElementById(id);
-        if (!m) return;
-        m.classList.remove('hidden');
-        m.classList.add('flex');
-      }
-      function closeModal(id) {
-        const m = document.getElementById(id);
-        if (!m) return;
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-      }
-      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
-        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
-      });
-
-      function openConfirm(title, desc, fn) {
-        document.getElementById('confirm-title').textContent = title;
-        document.getElementById('confirm-desc').textContent = desc;
-        pendingConfirm = fn;
-        openModal('confirm-modal');
-      }
-      document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
-        pendingConfirm = null;
-        closeModal('confirm-modal');
-      });
-      document.getElementById('confirm-ok-btn').addEventListener('click', () => {
-        if (pendingConfirm) pendingConfirm();
-        pendingConfirm = null;
-        closeModal('confirm-modal');
-      });
-
-      // Language switching
       function applyLang() {
         document.documentElement.lang = lang;
         document.querySelectorAll('[data-i18n]').forEach((el) => {
           el.textContent = t(el.getAttribute('data-i18n'));
-        });
-        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-          el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
         });
         const esBtn = document.getElementById('lang-es-btn');
         const enBtn = document.getElementById('lang-en-btn');
@@ -1320,19 +782,7 @@
         renderAll();
       }
 
-      document.getElementById('lang-es-btn').addEventListener('click', () => {
-        lang = 'es';
-        try { localStorage.setItem('fc_landing_lang', 'es'); } catch (err) {}
-        applyLang();
-      });
-      document.getElementById('lang-en-btn').addEventListener('click', () => {
-        lang = 'en';
-        try { localStorage.setItem('fc_landing_lang', 'en'); } catch (err) {}
-        applyLang();
-      });
-
-      // Render Socials & Email
-      function renderContactAndSocials() {
+      function renderAll() {
         const email = data.contactEmail || 'tu-correo@ejemplo.com';
         document.getElementById('display-email').textContent = email;
         document.getElementById('print-email').textContent = email;
@@ -1344,110 +794,41 @@
         document.getElementById('contact-ig-link').setAttribute('href', ig);
         document.getElementById('hero-li-link').setAttribute('href', li);
         document.getElementById('contact-li-link').setAttribute('href', li);
-      }
 
-      // Render CV
-      function renderCv() {
-        const el = document.getElementById('cv-list');
-        if (!data.cvItems.length) {
-          el.innerHTML = `<p class="py-6 text-center text-sm text-slate-500">${esc(t('empty_generic'))}</p>`;
-          return;
-        }
-        el.innerHTML = data.cvItems.map((i) => `
-          <article class="group rounded-xl border border-slate-200 bg-slate-50/50 p-4 transition hover:bg-white sm:p-5">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <p class="text-xs font-semibold text-copper-600">${esc(i.period || '')}</p>
-                <h3 class="mt-0.5 text-base font-semibold text-navy-900">${esc(pickLang(i.roleEs, i.roleEn))}</h3>
-                <p class="text-sm font-medium text-slate-600">${esc(i.org)}</p>
-              </div>
-              <div class="no-print flex shrink-0 gap-1">
-                <button data-edit-cv="${esc(i.id)}" type="button" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-200/70 hover:text-navy-900"><i data-lucide="pencil" class="h-4 w-4"></i></button>
-                <button data-del-cv="${esc(i.id)}" type="button" class="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"><i data-lucide="trash-2" class="h-4 w-4"></i></button>
-              </div>
-            </div>
-            ${pickLang(i.descEs, i.descEn) ? `<p class="mt-2 text-sm leading-relaxed text-slate-600">${esc(pickLang(i.descEs, i.descEn))}</p>` : ''}
-          </article>
-        `).join('');
+        // CV
+        const cvEl = document.getElementById('cv-list');
+        const cvItems = Array.isArray(data.cvItems) ? data.cvItems : [];
+        cvEl.innerHTML = cvItems.length
+          ? cvItems.map((i) => `
+            <article class="rounded-xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+              ${i.period ? `<p class="text-xs font-semibold text-copper-600">${esc(i.period)}</p>` : ''}
+              <h3 class="mt-0.5 text-base font-semibold text-navy-900">${esc(pickLang(i.roleEs, i.roleEn))}</h3>
+              <p class="text-sm font-medium text-slate-600">${esc(i.org || '')}</p>
+              ${pickLang(i.descEs, i.descEn) ? `<p class="mt-2 text-sm leading-relaxed text-slate-600">${esc(pickLang(i.descEs, i.descEn))}</p>` : ''}
+            </article>
+          `).join('')
+          : `<p class="py-6 text-center text-sm text-slate-500">${esc(t('empty_generic'))}</p>`;
 
-        el.querySelectorAll('[data-edit-cv]').forEach((b) => b.addEventListener('click', () => {
-          const item = data.cvItems.find((x) => x.id === b.getAttribute('data-edit-cv'));
-          if (!item) return;
-          document.getElementById('cv-id-input').value = item.id;
-          document.getElementById('cv-role-es').value = item.roleEs || '';
-          document.getElementById('cv-role-en').value = item.roleEn || '';
-          document.getElementById('cv-org-input').value = item.org || '';
-          document.getElementById('cv-period-input').value = item.period || '';
-          document.getElementById('cv-desc-es').value = item.descEs || '';
-          document.getElementById('cv-desc-en').value = item.descEn || '';
-          openModal('cv-modal');
-        }));
-        el.querySelectorAll('[data-del-cv]').forEach((b) => b.addEventListener('click', () => {
-          const id = b.getAttribute('data-del-cv');
-          openConfirm(t('btn_delete'), '', () => {
-            data.cvItems = data.cvItems.filter((x) => x.id !== id);
-            saveState();
-            renderAll();
-          });
-        }));
-      }
-
-      // Render Volunteering
-      function renderVolunteering() {
-        const el = document.getElementById('vol-grid');
-        if (!data.volunteeringItems.length) {
-          el.innerHTML = `<p class="col-span-full py-6 text-center text-sm text-slate-500">${esc(t('empty_generic'))}</p>`;
-          return;
-        }
-        el.innerHTML = data.volunteeringItems.map((i) => `
-          <article class="card-hover flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
-            <div>
-              <div class="flex items-start justify-between gap-2">
-                <span class="inline-flex rounded-md bg-signal-500/10 px-2 py-0.5 text-[11px] font-semibold text-signal-600">${esc(i.period || '')}</span>
-                <div class="flex gap-1">
-                  <button data-edit-vol="${esc(i.id)}" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-white hover:text-navy-900"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
-                  <button data-del-vol="${esc(i.id)}" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
-                </div>
-              </div>
+        // Volunteering
+        const volEl = document.getElementById('vol-grid');
+        const volItems = Array.isArray(data.volunteeringItems) ? data.volunteeringItems : [];
+        volEl.innerHTML = volItems.length
+          ? volItems.map((i) => `
+            <article class="card-hover rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+              ${i.period ? `<span class="inline-flex rounded-md bg-signal-500/10 px-2 py-0.5 text-[11px] font-semibold text-signal-600">${esc(i.period)}</span>` : ''}
               <h3 class="mt-3 text-base font-semibold text-navy-900">${esc(pickLang(i.titleEs, i.titleEn))}</h3>
-              <p class="text-xs font-medium text-copper-600">${esc(i.org)}</p>
+              <p class="text-xs font-medium text-copper-600">${esc(i.org || '')}</p>
               ${pickLang(i.descEs, i.descEn) ? `<p class="mt-2.5 text-sm leading-relaxed text-slate-600">${esc(pickLang(i.descEs, i.descEn))}</p>` : ''}
-            </div>
-          </article>
-        `).join('');
+            </article>
+          `).join('')
+          : `<p class="col-span-full py-6 text-center text-sm text-slate-500">${esc(t('empty_generic'))}</p>`;
 
-        el.querySelectorAll('[data-edit-vol]').forEach((b) => b.addEventListener('click', () => {
-          const item = data.volunteeringItems.find((x) => x.id === b.getAttribute('data-edit-vol'));
-          if (!item) return;
-          document.getElementById('vol-id-input').value = item.id;
-          document.getElementById('vol-title-es').value = item.titleEs || '';
-          document.getElementById('vol-title-en').value = item.titleEn || '';
-          document.getElementById('vol-org-input').value = item.org || '';
-          document.getElementById('vol-period-input').value = item.period || '';
-          document.getElementById('vol-desc-es').value = item.descEs || '';
-          document.getElementById('vol-desc-en').value = item.descEn || '';
-          openModal('vol-modal');
-        }));
-        el.querySelectorAll('[data-del-vol]').forEach((b) => b.addEventListener('click', () => {
-          const id = b.getAttribute('data-del-vol');
-          openConfirm(t('btn_delete'), '', () => {
-            data.volunteeringItems = data.volunteeringItems.filter((x) => x.id !== id);
-            saveState();
-            renderAll();
-          });
-        }));
-      }
-
-      // Render Honors
-      function renderHonors() {
-        const el = document.getElementById('honors-list');
-        if (!data.honorsItems.length) {
-          el.innerHTML = `<p class="col-span-full py-6 text-center text-sm text-slate-500">${esc(t('empty_generic'))}</p>`;
-          return;
-        }
-        el.innerHTML = data.honorsItems.map((i) => `
-          <article class="card-hover rounded-2xl border border-slate-200 bg-white p-5">
-            <div class="flex items-start justify-between gap-3">
+        // Honors
+        const honEl = document.getElementById('honors-list');
+        const honItems = Array.isArray(data.honorsItems) ? data.honorsItems : [];
+        honEl.innerHTML = honItems.length
+          ? honItems.map((i) => `
+            <article class="card-hover rounded-2xl border border-slate-200 bg-white p-5">
               <div class="flex items-start gap-3">
                 <div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-copper-500/10 text-copper-600">
                   <i data-lucide="award" class="h-4.5 w-4.5"></i>
@@ -1458,493 +839,88 @@
                   ${pickLang(i.descEs, i.descEn) ? `<p class="mt-2 text-sm text-slate-600">${esc(pickLang(i.descEs, i.descEn))}</p>` : ''}
                 </div>
               </div>
-              <div class="flex shrink-0 gap-1">
-                <button data-edit-honor="${esc(i.id)}" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-navy-900"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
-                <button data-del-honor="${esc(i.id)}" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
-              </div>
-            </div>
-          </article>
-        `).join('');
+            </article>
+          `).join('')
+          : `<p class="col-span-full py-6 text-center text-sm text-slate-500">${esc(t('empty_generic'))}</p>`;
 
-        el.querySelectorAll('[data-edit-honor]').forEach((b) => b.addEventListener('click', () => {
-          const item = data.honorsItems.find((x) => x.id === b.getAttribute('data-edit-honor'));
-          if (!item) return;
-          document.getElementById('honor-id-input').value = item.id;
-          document.getElementById('honor-title-es').value = item.titleEs || '';
-          document.getElementById('honor-title-en').value = item.titleEn || '';
-          document.getElementById('honor-issuer-input').value = item.issuer || '';
-          document.getElementById('honor-year-input').value = item.year || '';
-          document.getElementById('honor-desc-es').value = item.descEs || '';
-          document.getElementById('honor-desc-en').value = item.descEn || '';
-          openModal('honor-modal');
-        }));
-        el.querySelectorAll('[data-del-honor]').forEach((b) => b.addEventListener('click', () => {
-          const id = b.getAttribute('data-del-honor');
-          openConfirm(t('btn_delete'), '', () => {
-            data.honorsItems = data.honorsItems.filter((x) => x.id !== id);
-            saveState();
-            renderAll();
-          });
-        }));
-      }
+        // Hobbies (bilingual objects or strings)
+        const hobEl = document.getElementById('hobbies-list');
+        const hobItems = Array.isArray(data.hobbies) ? data.hobbies : [];
+        hobEl.innerHTML = hobItems
+          .map((h) => hobbyLabel(h))
+          .filter(Boolean)
+          .map((label) => `<span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-sm font-medium text-navy-900">${esc(label)}</span>`)
+          .join('') || `<p class="text-sm text-slate-500">${esc(t('empty_generic'))}</p>`;
 
-      // Render Hobbies
-      function renderHobbies() {
-        const el = document.getElementById('hobbies-list');
-        el.innerHTML = data.hobbies.map((h, idx) => `
-          <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-sm font-medium text-navy-900">
-            ${esc(h)}
-            <button data-del-hobby="${idx}" type="button" class="text-slate-400 hover:text-rose-600" aria-label="Eliminar">
-              <i data-lucide="x" class="h-3.5 w-3.5"></i>
-            </button>
-          </span>
-        `).join('');
-        el.querySelectorAll('[data-del-hobby]').forEach((b) => b.addEventListener('click', () => {
-          const idx = Number(b.getAttribute('data-del-hobby'));
-          data.hobbies.splice(idx, 1);
-          saveState();
-          renderAll();
-        }));
-      }
-
-      // Render News/Media (Uncategorized + YouTube embeds + External Link Chips)
-      function renderNewsMedia() {
-        const el = document.getElementById('news-grid');
-        const items = [...data.newsMediaItems].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-        if (!items.length) {
-          el.innerHTML = `<p class="col-span-full py-10 text-center text-sm text-slate-500">${esc(t('empty_generic'))}</p>`;
-          return;
-        }
-        el.innerHTML = items.map((i) => {
-          const ytId = extractYoutubeId(i.youtubeUrl);
-          const links = Array.isArray(i.links) ? i.links.filter((l) => l && safeUrl(l.url)) : [];
-          return `
-            <article class="card-hover flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white">
-              ${ytId ? `
-                <div class="relative aspect-video w-full bg-navy-950">
-                  <iframe
-                    src="https://www.youtube.com/embed/${esc(ytId)}"
-                    title="${esc(pickLang(i.titleEs, i.titleEn))}"
-                    class="h-full w-full"
-                    frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen
-                  ></iframe>
-                </div>
-              ` : ''}
-              <div class="flex flex-1 flex-col justify-between p-5">
-                <div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-semibold uppercase tracking-wide text-signal-600">${esc(i.outlet || '')}</span>
-                    <div class="flex items-center gap-2">
+        // News/Media
+        const newsEl = document.getElementById('news-grid');
+        const newsItems = [...(Array.isArray(data.newsMediaItems) ? data.newsMediaItems : [])]
+          .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+        newsEl.innerHTML = newsItems.length
+          ? newsItems.map((i) => {
+            const ytId = extractYoutubeId(i.youtubeUrl);
+            const links = Array.isArray(i.links) ? i.links.filter((l) => l && safeUrl(l.url)) : [];
+            return `
+              <article class="card-hover flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                ${ytId ? `
+                  <div class="relative aspect-video w-full bg-navy-950">
+                    <iframe
+                      src="https://www.youtube.com/embed/${esc(ytId)}"
+                      title="${esc(pickLang(i.titleEs, i.titleEn))}"
+                      class="h-full w-full"
+                      frameborder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowfullscreen
+                    ></iframe>
+                  </div>
+                ` : ''}
+                <div class="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-semibold uppercase tracking-wide text-signal-600">${esc(i.outlet || '')}</span>
                       ${i.date ? `<time class="text-xs text-slate-500">${esc(formatDate(i.date))}</time>` : ''}
-                      <button data-edit-news="${esc(i.id)}" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-navy-900"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
-                      <button data-del-news="${esc(i.id)}" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
                     </div>
+                    <h3 class="mt-2 text-lg font-bold leading-snug text-navy-900">${esc(pickLang(i.titleEs, i.titleEn))}</h3>
+                    ${pickLang(i.summaryEs, i.summaryEn) ? `<p class="mt-2 text-sm leading-relaxed text-slate-600">${esc(pickLang(i.summaryEs, i.summaryEn))}</p>` : ''}
                   </div>
-                  <h3 class="mt-2 text-lg font-bold leading-snug text-navy-900">${esc(pickLang(i.titleEs, i.titleEn))}</h3>
-                  ${pickLang(i.summaryEs, i.summaryEn) ? `<p class="mt-2 text-sm leading-relaxed text-slate-600">${esc(pickLang(i.summaryEs, i.summaryEn))}</p>` : ''}
+                  ${links.length ? `
+                    <div class="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-3.5">
+                      ${links.map((l) => `
+                        <a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-navy-900 transition hover:border-signal-500 hover:bg-signal-500/10 hover:text-signal-600">
+                          <i data-lucide="external-link" class="h-3 w-3"></i>
+                          ${esc(l.label || l.url)}
+                        </a>
+                      `).join('')}
+                    </div>
+                  ` : ''}
                 </div>
-                ${links.length ? `
-                  <div class="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-3.5">
-                    ${links.map((l) => `
-                      <a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-navy-900 transition hover:border-signal-500 hover:bg-signal-500/10 hover:text-signal-600">
-                        <i data-lucide="external-link" class="h-3 w-3"></i>
-                        ${esc(l.label || l.url)}
-                      </a>
-                    `).join('')}
-                  </div>
-                ` : ''}
+              </article>
+            `;
+          }).join('')
+          : `<p class="col-span-full py-6 text-center text-sm text-slate-500">${esc(t('empty_generic'))}</p>`;
+
+        // Public Links ONLY (isPublic !== false)
+        const linksEl = document.getElementById('links-grid');
+        const publicLinks = (Array.isArray(data.customLinks) ? data.customLinks : [])
+          .filter((l) => l && l.isPublic !== false && safeUrl(l.url));
+        linksEl.innerHTML = publicLinks.length
+          ? publicLinks.map((i) => `
+            <a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer" class="card-hover flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 transition hover:border-signal-500/50 hover:bg-white">
+              <div class="min-w-0">
+                <h3 class="truncate text-base font-bold text-navy-900">${esc(pickLang(i.labelEs, i.labelEn))}</h3>
+                ${i.slug ? `<p class="mt-1 font-mono text-[11px] font-medium text-slate-500">/${esc(i.slug)}</p>` : ''}
               </div>
-            </article>
-          `;
-        }).join('');
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-white">
+                <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+              </span>
+            </a>
+          `).join('')
+          : `<p class="col-span-full py-6 text-center text-sm text-slate-500">${esc(t('empty_generic'))}</p>`;
 
-        el.querySelectorAll('[data-edit-news]').forEach((b) => b.addEventListener('click', () => {
-          const item = data.newsMediaItems.find((x) => x.id === b.getAttribute('data-edit-news'));
-          if (!item) return;
-          document.getElementById('news-id-input').value = item.id;
-          document.getElementById('news-title-es').value = item.titleEs || '';
-          document.getElementById('news-title-en').value = item.titleEn || '';
-          document.getElementById('news-outlet-input').value = item.outlet || '';
-          document.getElementById('news-date-input').value = item.date || '';
-          document.getElementById('news-youtube-input').value = item.youtubeUrl || '';
-          document.getElementById('news-links-input').value = (item.links || []).map((l) => `${l.label || 'Link'} | ${l.url}`).join('\n');
-          document.getElementById('news-summary-es').value = item.summaryEs || '';
-          document.getElementById('news-summary-en').value = item.summaryEn || '';
-          openModal('news-modal');
-        }));
-        el.querySelectorAll('[data-del-news]').forEach((b) => b.addEventListener('click', () => {
-          const id = b.getAttribute('data-del-news');
-          openConfirm(t('btn_delete'), '', () => {
-            data.newsMediaItems = data.newsMediaItems.filter((x) => x.id !== id);
-            saveState();
-            renderAll();
-          });
-        }));
-      }
-
-      // Download single static redirect HTML for GitHub Pages subfolder (e.g. /proyecto/index.html)
-      function downloadRedirectHtml(slug, targetUrl) {
-        const safe = safeUrl(targetUrl);
-        if (!safe) return;
-        const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url=${safe}"><link rel="canonical" href="${safe}"><title>Redirigiendo...</title><script>window.location.replace(${JSON.stringify(safe)});<\/script></head><body><p>Redirigiendo a <a href="${safe}">${safe}</a>...</p></body></html>`;
-        const blob = new Blob([html], { type: 'text/html' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${slug || 'redirect'}-index.html`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(`Subilo como ${slug}/index.html en tu repo.`);
-      }
-
-      // Render Links / Linktree + Redirects
-      function renderLinks() {
-        const el = document.getElementById('links-grid');
-        if (!data.customLinks.length) {
-          el.innerHTML = `<p class="col-span-full py-6 text-center text-sm text-slate-500">${esc(t('empty_generic'))}</p>`;
-          return;
-        }
-        el.innerHTML = data.customLinks.map((i) => {
-          const url = safeUrl(i.url) || '#links';
-          return `
-            <article class="card-hover flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="text-base font-bold text-navy-900 hover:text-signal-600">
-                    ${esc(pickLang(i.labelEs, i.labelEn))}
-                  </a>
-                  <div class="flex shrink-0 gap-1">
-                    <button data-edit-link="${esc(i.id)}" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-white hover:text-navy-900"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
-                    <button data-del-link="${esc(i.id)}" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
-                  </div>
-                </div>
-                <p class="mt-1 truncate text-xs text-slate-500">${esc(i.url)}</p>
-                ${i.slug ? `<p class="mt-2 inline-flex items-center gap-1 rounded-md bg-navy-900/5 px-2 py-0.5 font-mono text-[11px] font-medium text-navy-800">/${esc(i.slug)}</p>` : ''}
-              </div>
-              <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-200/70 pt-3">
-                <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-navy-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-navy-800">
-                  <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
-                  Abrir
-                </a>
-                ${i.slug ? `
-                  <button data-dl-redirect="${esc(i.id)}" type="button" class="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100" title="Descargar index.html para carpeta /${esc(i.slug)}">
-                    <i data-lucide="download" class="h-3.5 w-3.5"></i>
-                    Redirect HTML
-                  </button>
-                ` : ''}
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        el.querySelectorAll('[data-edit-link]').forEach((b) => b.addEventListener('click', () => {
-          const item = data.customLinks.find((x) => x.id === b.getAttribute('data-edit-link'));
-          if (!item) return;
-          document.getElementById('link-id-input').value = item.id;
-          document.getElementById('link-label-es').value = item.labelEs || '';
-          document.getElementById('link-label-en').value = item.labelEn || '';
-          document.getElementById('link-url-input').value = item.url || '';
-          document.getElementById('link-slug-input').value = item.slug || '';
-          openModal('link-modal');
-        }));
-        el.querySelectorAll('[data-del-link]').forEach((b) => b.addEventListener('click', () => {
-          const id = b.getAttribute('data-del-link');
-          openConfirm(t('btn_delete'), '', () => {
-            data.customLinks = data.customLinks.filter((x) => x.id !== id);
-            saveState();
-            renderAll();
-          });
-        }));
-        el.querySelectorAll('[data-dl-redirect]').forEach((b) => b.addEventListener('click', () => {
-          const item = data.customLinks.find((x) => x.id === b.getAttribute('data-dl-redirect'));
-          if (item) downloadRedirectHtml(item.slug, item.url);
-        }));
-      }
-
-      function renderAll() {
-        renderContactAndSocials();
-        renderCv();
-        renderVolunteering();
-        renderHonors();
-        renderHobbies();
-        renderNewsMedia();
-        renderLinks();
         refreshIcons();
       }
 
-      // Form handlers
-      document.getElementById('open-cv-modal-btn').addEventListener('click', () => {
-        document.getElementById('cv-form').reset();
-        document.getElementById('cv-id-input').value = '';
-        openModal('cv-modal');
-      });
-      document.getElementById('cv-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const id = document.getElementById('cv-id-input').value;
-        const roleEs = document.getElementById('cv-role-es').value.trim();
-        const org = document.getElementById('cv-org-input').value.trim();
-        if (!roleEs || !org) return;
-        const item = {
-          id: id || 'cv-' + Date.now(),
-          roleEs,
-          roleEn: document.getElementById('cv-role-en').value.trim(),
-          org,
-          period: document.getElementById('cv-period-input').value.trim(),
-          descEs: document.getElementById('cv-desc-es').value.trim(),
-          descEn: document.getElementById('cv-desc-en').value.trim(),
-        };
-        data.cvItems = id ? data.cvItems.map((x) => (x.id === id ? item : x)) : [item, ...data.cvItems];
-        saveState();
-        closeModal('cv-modal');
-        renderAll();
-        showToast(t('toast_saved'));
-      });
-
-      document.getElementById('open-vol-modal-btn').addEventListener('click', () => {
-        document.getElementById('vol-form').reset();
-        document.getElementById('vol-id-input').value = '';
-        openModal('vol-modal');
-      });
-      document.getElementById('vol-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const id = document.getElementById('vol-id-input').value;
-        const titleEs = document.getElementById('vol-title-es').value.trim();
-        const org = document.getElementById('vol-org-input').value.trim();
-        if (!titleEs || !org) return;
-        const item = {
-          id: id || 'vol-' + Date.now(),
-          titleEs,
-          titleEn: document.getElementById('vol-title-en').value.trim(),
-          org,
-          period: document.getElementById('vol-period-input').value.trim(),
-          descEs: document.getElementById('vol-desc-es').value.trim(),
-          descEn: document.getElementById('vol-desc-en').value.trim(),
-        };
-        data.volunteeringItems = id ? data.volunteeringItems.map((x) => (x.id === id ? item : x)) : [item, ...data.volunteeringItems];
-        saveState();
-        closeModal('vol-modal');
-        renderAll();
-        showToast(t('toast_saved'));
-      });
-
-      document.getElementById('open-honor-modal-btn').addEventListener('click', () => {
-        document.getElementById('honor-form').reset();
-        document.getElementById('honor-id-input').value = '';
-        openModal('honor-modal');
-      });
-      document.getElementById('honor-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const id = document.getElementById('honor-id-input').value;
-        const titleEs = document.getElementById('honor-title-es').value.trim();
-        if (!titleEs) return;
-        const item = {
-          id: id || 'honor-' + Date.now(),
-          titleEs,
-          titleEn: document.getElementById('honor-title-en').value.trim(),
-          issuer: document.getElementById('honor-issuer-input').value.trim(),
-          year: document.getElementById('honor-year-input').value.trim(),
-          descEs: document.getElementById('honor-desc-es').value.trim(),
-          descEn: document.getElementById('honor-desc-en').value.trim(),
-        };
-        data.honorsItems = id ? data.honorsItems.map((x) => (x.id === id ? item : x)) : [item, ...data.honorsItems];
-        saveState();
-        closeModal('honor-modal');
-        renderAll();
-        showToast(t('toast_saved'));
-      });
-
-      document.getElementById('hobby-add-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = document.getElementById('hobby-input');
-        const val = input.value.trim();
-        if (!val) return;
-        data.hobbies.push(val);
-        input.value = '';
-        saveState();
-        renderAll();
-      });
-
-      document.getElementById('open-news-modal-btn').addEventListener('click', () => {
-        document.getElementById('news-form').reset();
-        document.getElementById('news-id-input').value = '';
-        document.getElementById('news-date-input').value = new Date().toISOString().slice(0, 10);
-        openModal('news-modal');
-      });
-      document.getElementById('news-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const id = document.getElementById('news-id-input').value;
-        const titleEs = document.getElementById('news-title-es').value.trim();
-        if (!titleEs) return;
-        const rawLinks = document.getElementById('news-links-input').value.trim();
-        const links = rawLinks
-          .split('\n')
-          .map((line) => line.trim())
-          .filter(Boolean)
-          .map((line) => {
-            if (line.includes('|')) {
-              const parts = line.split('|');
-              return { label: parts[0].trim(), url: safeUrl(parts.slice(1).join('|').trim()) };
-            }
-            return { label: 'Link', url: safeUrl(line) };
-          })
-          .filter((l) => l.url);
-
-        const item = {
-          id: id || 'news-' + Date.now(),
-          titleEs,
-          titleEn: document.getElementById('news-title-en').value.trim(),
-          outlet: document.getElementById('news-outlet-input').value.trim(),
-          date: document.getElementById('news-date-input').value,
-          youtubeUrl: safeUrl(document.getElementById('news-youtube-input').value.trim()),
-          links,
-          summaryEs: document.getElementById('news-summary-es').value.trim(),
-          summaryEn: document.getElementById('news-summary-en').value.trim(),
-        };
-        data.newsMediaItems = id ? data.newsMediaItems.map((x) => (x.id === id ? item : x)) : [item, ...data.newsMediaItems];
-        saveState();
-        closeModal('news-modal');
-        renderAll();
-        showToast(t('toast_saved'));
-      });
-
-      document.getElementById('open-link-modal-btn').addEventListener('click', () => {
-        document.getElementById('link-form').reset();
-        document.getElementById('link-id-input').value = '';
-        openModal('link-modal');
-      });
-      document.getElementById('link-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const id = document.getElementById('link-id-input').value;
-        const labelEs = document.getElementById('link-label-es').value.trim();
-        const url = safeUrl(document.getElementById('link-url-input').value.trim());
-        if (!labelEs || !url) return;
-        const slug = document.getElementById('link-slug-input').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
-        const item = {
-          id: id || 'lnk-' + Date.now(),
-          labelEs,
-          labelEn: document.getElementById('link-label-en').value.trim(),
-          url,
-          slug,
-        };
-        data.customLinks = id ? data.customLinks.map((x) => (x.id === id ? item : x)) : [item, ...data.customLinks];
-        saveState();
-        closeModal('link-modal');
-        renderAll();
-        showToast(t('toast_saved'));
-      });
-
-      document.getElementById('edit-social-btn').addEventListener('click', () => {
-        document.getElementById('social-ig-input').value = (data.socialLinks && data.socialLinks.instagram) || '';
-        document.getElementById('social-li-input').value = (data.socialLinks && data.socialLinks.linkedin) || '';
-        openModal('social-modal');
-      });
-      document.getElementById('social-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        data.socialLinks = {
-          instagram: safeUrl(document.getElementById('social-ig-input').value.trim()) || 'https://instagram.com/',
-          linkedin: safeUrl(document.getElementById('social-li-input').value.trim()) || 'https://linkedin.com/',
-        };
-        saveState();
-        closeModal('social-modal');
-        renderAll();
-        showToast(t('toast_saved'));
-      });
-
-      // Contact Email actions
-      document.getElementById('edit-email-toggle-btn').addEventListener('click', () => {
-        const box = document.getElementById('edit-email-box');
-        document.getElementById('config-email-input').value = data.contactEmail === 'tu-correo@ejemplo.com' ? '' : data.contactEmail;
-        box.classList.toggle('hidden');
-      });
-      document.getElementById('save-email-btn').addEventListener('click', () => {
-        const val = document.getElementById('config-email-input').value.trim();
-        if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) return;
-        data.contactEmail = val;
-        saveState();
-        document.getElementById('edit-email-box').classList.add('hidden');
-        renderContactAndSocials();
-        showToast(t('toast_saved'));
-      });
-      document.getElementById('copy-email-btn').addEventListener('click', () => {
-        copyText(data.contactEmail || 'tu-correo@ejemplo.com', t('toast_copied'));
-      });
-
-      // Print CV + PDF attach
-      document.getElementById('print-cv-btn').addEventListener('click', () => window.print());
-      document.getElementById('cv-pdf-input').addEventListener('change', (e) => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        if (pdfObjectUrl) URL.revokeObjectURL(pdfObjectUrl);
-        pdfObjectUrl = URL.createObjectURL(f);
-        document.getElementById('cv-pdf-status-title').textContent = f.name;
-        document.getElementById('cv-pdf-open-link').href = pdfObjectUrl;
-        document.getElementById('cv-pdf-open-link').classList.remove('hidden');
-        document.getElementById('cv-pdf-remove-btn').classList.remove('hidden');
-        e.target.value = '';
-      });
-      document.getElementById('cv-pdf-remove-btn').addEventListener('click', () => {
-        if (pdfObjectUrl) URL.revokeObjectURL(pdfObjectUrl);
-        pdfObjectUrl = null;
-        document.getElementById('cv-pdf-status-title').textContent = t('cv_pdf_title');
-        document.getElementById('cv-pdf-open-link').classList.add('hidden');
-        document.getElementById('cv-pdf-remove-btn').classList.add('hidden');
-      });
-
-      // Export / Import data.json
-      function exportDataJson() {
-        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'data.json';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(t('toast_exported'));
-      }
-      document.getElementById('export-data-top-btn').addEventListener('click', exportDataJson);
-      document.getElementById('export-data-footer-btn').addEventListener('click', exportDataJson);
-      document.getElementById('import-data-input').addEventListener('change', (e) => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          try {
-            const parsed = JSON.parse(String(r.result || '{}'));
-            if (parsed && typeof parsed === 'object') {
-              data = { ...JSON.parse(JSON.stringify(DEFAULT_DATA)), ...parsed };
-              saveState();
-              renderAll();
-              showToast(t('toast_imported'));
-            }
-          } catch (err) {
-            showToast('JSON inválido');
-          }
-          e.target.value = '';
-        };
-        r.readAsText(f);
-      });
-
-      document.getElementById('open-ghpages-modal-btn').addEventListener('click', () => openModal('ghpages-modal'));
-
-      // Mobile menu
-      const mBtn = document.getElementById('mobile-menu-btn');
-      const mMenu = document.getElementById('mobile-menu');
-      mBtn.addEventListener('click', () => {
-        const hidden = mMenu.classList.toggle('hidden');
-        mBtn.setAttribute('aria-expanded', String(!hidden));
-      });
-      document.querySelectorAll('.mobile-nav-link').forEach((a) => a.addEventListener('click', () => {
-        mMenu.classList.add('hidden');
-        mBtn.setAttribute('aria-expanded', 'false');
-      }));
-
-      // Redirect checker (supports ?to=slug and #/slug)
+      // Redirect checker (supports ALL customLinks including unlisted/private slugs!)
       function checkRedirectSlug() {
         const params = new URLSearchParams(window.location.search);
         let slug = (params.get('to') || '').trim().toLowerCase();
@@ -1960,18 +936,17 @@
           document.getElementById('redirect-go-link').href = match.url;
           banner.classList.remove('hidden');
           document.getElementById('redirect-cancel-btn').onclick = () => banner.classList.add('hidden');
-          setTimeout(() => { window.location.replace(match.url); }, 1200);
+          setTimeout(() => { window.location.replace(match.url); }, 1000);
         }
       }
 
-      // Load ./data.json automatically on GitHub Pages
-      async function loadStaticDataJson() {
+      async function loadDataJson() {
         if (!/^https?:$/i.test(window.location.protocol)) return;
         try {
           const resp = await fetch('./data.json', { cache: 'no-store' });
           if (!resp.ok) return;
           const remote = await resp.json();
-          if (remote && typeof remote === 'object' && !localStorage.getItem(STORAGE_KEY)) {
+          if (remote && typeof remote === 'object') {
             data = { ...JSON.parse(JSON.stringify(DEFAULT_DATA)), ...remote };
             renderAll();
           }
@@ -1979,11 +954,38 @@
         checkRedirectSlug();
       }
 
+      // Events
+      document.getElementById('lang-es-btn').addEventListener('click', () => {
+        lang = 'es';
+        try { localStorage.setItem('fc_landing_lang', 'es'); } catch (err) {}
+        applyLang();
+      });
+      document.getElementById('lang-en-btn').addEventListener('click', () => {
+        lang = 'en';
+        try { localStorage.setItem('fc_landing_lang', 'en'); } catch (err) {}
+        applyLang();
+      });
+      document.getElementById('copy-email-btn').addEventListener('click', () => {
+        copyText(data.contactEmail || 'tu-correo@ejemplo.com', t('toast_copied'));
+      });
+      document.getElementById('print-cv-btn').addEventListener('click', () => window.print());
+
+      const mBtn = document.getElementById('mobile-menu-btn');
+      const mMenu = document.getElementById('mobile-menu');
+      mBtn.addEventListener('click', () => {
+        const hidden = mMenu.classList.toggle('hidden');
+        mBtn.setAttribute('aria-expanded', String(!hidden));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((a) => a.addEventListener('click', () => {
+        mMenu.classList.add('hidden');
+        mBtn.setAttribute('aria-expanded', 'false');
+      }));
+
       // Init
       document.getElementById('footer-year').textContent = String(new Date().getFullYear());
       applyLang();
       checkRedirectSlug();
-      loadStaticDataJson();
+      loadDataJson();
     })();
   </script>
 </body>
