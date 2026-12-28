@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redirigiendo...</title>
+  <script>
+    (async () => {
+      const slug = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0].toLowerCase();
+      if (!slug) { window.location.replace('/'); return; }
+      try {
+        const res = await fetch('/data.json', { cache: 'no-store' });
+        if (res.ok) {
+          const d = await res.json();
+          const match = (d.customLinks || []).find(l => String(l.slug || '').toLowerCase() === slug);
+          if (match && /^https?:\/\//i.test(match.url)) {
+            window.location.replace(match.url);
+            return;
+          }
+        }
+      } catch (e) {}
+      window.location.replace('/?to=' + encodeURIComponent(slug));
+    })();
+  </script>
+</head>
+<body style="font-family:system-ui,sans-serif;text-align:center;padding:4rem;background:#0b1220;color:#fff;">
+  <p>Redirigiendo... <a href="/" style="color:#2dd4bf;">Volver al inicio</a></p>
+</body>
+</html>
