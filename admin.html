@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — Franco Chioato</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: { 950: '#0b1220', 900: '#0f172a', 800: '#162238' },
+            copper: { 400: '#df996c', 500: '#c97d4f', 600: '#b3663a' },
+            signal: { 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488' },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-900 antialiased">
+
+  <!-- Password Gate -->
+  <div id="login-screen" class="flex min-h-screen items-center justify-center bg-navy-950 p-4">
+    <form id="login-form" class="w-full max-w-sm rounded-2xl border border-white/10 bg-navy-900 p-7 text-white shadow-2xl">
+      <div class="flex items-center gap-3">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-signal-600 text-sm font-bold text-white">FC</span>
+        <div>
+          <h1 class="text-lg font-bold">Panel Admin</h1>
+          <p class="text-xs text-slate-400">francochioato.com.ar</p>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <label for="pw-input" class="block text-xs font-semibold text-slate-300">Contraseña</label>
+        <input id="pw-input" type="password" required autocomplete="current-password" placeholder="Ingresá la contraseña" class="mt-1.5 w-full rounded-xl border border-white/15 bg-navy-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-signal-400 focus:outline-none" />
+        <p id="login-error" class="mt-2 hidden text-xs font-medium text-rose-400">Contraseña incorrecta.</p>
+      </div>
+
+      <button type="submit" class="mt-5 w-full rounded-xl bg-signal-600 py-2.5 text-sm font-semibold text-white transition hover:bg-signal-500">
+        Entrar
+      </button>
+    </form>
+  </div>
+
+  <!-- Admin App -->
+  <div id="admin-app" class="hidden">
+    <!-- Top sticky bar -->
+    <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-navy-900 text-xs font-bold text-white">FC</span>
+          <div>
+            <h1 class="text-sm font-bold text-navy-900">Editor de Landing Page</h1>
+            <p class="text-[11px] text-slate-500">Editá todo, previsualizá y descargá <code class="rounded bg-slate-100 px-1">data.json</code></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="import-json-input" class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+            <i data-lucide="upload" class="h-3.5 w-3.5"></i>
+            Cargar data.json
+          </label>
+          <input id="import-json-input" type="file" accept="application/json,.json" class="hidden" />
+
+          <button id="export-json-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-signal-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-signal-500">
+            <i data-lucide="download" class="h-3.5 w-3.5"></i>
+            Descargar data.json
+          </button>
+
+          <button id="toggle-preview-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-navy-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-navy-800">
+            <i data-lucide="eye" class="h-3.5 w-3.5"></i>
+            <span id="toggle-preview-label">Vista previa</span>
+          </button>
+
+          <button id="logout-btn" type="button" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+            Salir
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Editor View -->
+    <main id="editor-view" class="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
+
+      <!-- General / Contact / Socials -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-bold text-navy-900">1. Contacto y Redes</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600">Correo electrónico</label>
+            <input id="cfg-email" type="email" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600">Instagram URL</label>
+            <input id="cfg-ig" type="url" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600">LinkedIn URL</label>
+            <input id="cfg-li" type="url" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
+          </div>
+        </div>
+        <div class="mt-3 flex justify-end">
+          <button id="save-cfg-btn" type="button" class="rounded-xl bg-navy-900 px-4 py-2 text-xs font-semibold text-white hover:bg-navy-800">Guardar contacto y redes</button>
+        </div>
+      </section>
+
+      <!-- Links & Redirects (with Public Visibility Toggle) -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-navy-900">2. Links &amp; Redirecciones</h2>
+            <p class="text-xs text-slate-500">Podés ocultar un link del listado público pero mantener activa su redirección <code class="rounded bg-slate-100 px-1">/slug</code>.</p>
+          </div>
+          <button id="add-link-btn" type="button" class="inline-flex items-center gap-1 rounded-xl bg-navy-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-navy-800">
+            <i data-lucide="plus" class="h-3.5 w-3.5"></i> Agregar link
+          </button>
+        </div>
+        <div id="admin-links-list" class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </section>
+
+      <!-- Hobbies (Bilingual ES + EN inputs) -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-bold text-navy-900">3. Hobbies / Intereses (ES y EN)</h2>
+        <form id="admin-hobby-form" class="mt-3 grid gap-2.5 sm:grid-cols-[1fr_1fr_auto]">
+          <input id="hobby-es-input" type="text" required placeholder="Español (ej. Filatelia)" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
+          <input id="hobby-en-input" type="text" placeholder="English (e.g. Philately)" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none" />
+          <button type="submit" class="inline-flex items-center justify-center gap-1 rounded-xl bg-signal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-signal-500">
+            <i data-lucide="plus" class="h-4 w-4"></i> Sumar
+          </button>
+        </form>
+        <div id="admin-hobbies-list" class="mt-4 flex flex-wrap gap-2"></div>
+      </section>
+
+      <!-- CV -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-navy-900">4. Currículum Vitae</h2>
+          <button id="add-cv-btn" type="button" class="inline-flex items-center gap-1 rounded-xl bg-navy-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-navy-800">
+            <i data-lucide="plus" class="h-3.5 w-3.5"></i> Agregar ítem CV
+          </button>
+        </div>
+        <div id="admin-cv-list" class="mt-4 space-y-2.5"></div>
+      </section>
+
+      <!-- Volunteering -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-navy-900">5. Voluntariado</h2>
+          <button id="add-vol-btn" type="button" class="inline-flex items-center gap-1 rounded-xl bg-navy-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-navy-800">
+            <i data-lucide="plus" class="h-3.5 w-3.5"></i> Agregar voluntariado
+          </button>
+        </div>
+        <div id="admin-vol-list" class="mt-4 grid gap-3 sm:grid-cols-2"></div>
+      </section>
+
+      <!-- Honors -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-navy-900">6. Honors / Reconocimientos</h2>
+          <button id="add-honor-btn" type="button" class="inline-flex items-center gap-1 rounded-xl bg-navy-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-navy-800">
+            <i data-lucide="plus" class="h-3.5 w-3.5"></i> Agregar honor
+          </button>
+        </div>
+        <div id="admin-honors-list" class="mt-4 grid gap-3 sm:grid-cols-2"></div>
+      </section>
+
+      <!-- News/Media -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-navy-900">7. News/Media (YouTube + Links externos)</h2>
+          <button id="add-news-btn" type="button" class="inline-flex items-center gap-1 rounded-xl bg-signal-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-signal-500">
+            <i data-lucide="plus" class="h-3.5 w-3.5"></i> Agregar item
+          </button>
+        </div>
+        <div id="admin-news-list" class="mt-4 grid gap-4 md:grid-cols-2"></div>
+      </section>
+
+      <!-- GitHub Pages Reminder -->
+      <section class="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-xs leading-relaxed text-slate-600">
+        <p class="font-bold text-navy-900">Cómo publicar tus cambios en GitHub Pages:</p>
+        <p class="mt-1">1) Tocá <strong>Descargar data.json</strong> arriba. 2) Reemplazá el archivo <code class="rounded bg-white px-1 ring-1 ring-slate-200">data.json</code> en la raíz de tu repositorio y hacé commit. La página pública (<code class="rounded bg-white px-1 ring-1 ring-slate-200">index.html</code>) no muestra ningún botón de edición ni enlace a <code class="rounded bg-white px-1 ring-1 ring-slate-200">admin.html</code>.</p>
+      </section>
+    </main>
+
+    <!-- Live Preview View -->
+    <div id="preview-view" class="hidden mx-auto max-w-6xl px-4 py-6 sm:px-6">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-900">
+        <span><strong>Vista previa de tus datos actuales</strong> (los links marcados como ocultos no aparecen aquí).</span>
+        <div class="flex items-center gap-2">
+          <button id="prev-es-btn" type="button" class="rounded-lg bg-white px-2.5 py-1 font-semibold shadow-sm">ES</button>
+          <button id="prev-en-btn" type="button" class="rounded-lg px-2.5 py-1 font-semibold">EN</button>
+        </div>
+      </div>
+      <div id="preview-content" class="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"></div>
+    </div>
+  </div>
+
+  <!-- Generic Item Modal -->
+  <div id="item-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 p-4 backdrop-blur-sm">
+    <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 id="modal-title" class="text-base font-bold text-navy-900">Editar</h3>
+        <button id="modal-close-btn" type="button" class="rounded-lg p-1 text-slate-500 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <form id="modal-form" class="mt-4 space-y-3.5"></form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-xl bg-navy-900 px-4 py-3 text-sm font-medium text-white shadow-lg"></div>
+
+  <script>
+    (() => {
+      const ADMIN_PASSWORD = 'Website123';
+      const SESSION_KEY = 'fc_admin_auth_ok';
+      const DRAFT_KEY = 'fc_admin_draft_v4';
+
+      const DEFAULT_DATA = {
+        contactEmail: 'tu-correo@ejemplo.com',
+        socialLinks: { instagram: 'https://instagram.com/', linkedin: 'https://linkedin.com/' },
+        cvItems: [
+          {
+            id: 'cv-utdt',
+            roleEs: 'Profesor Auxiliar',
+            roleEn: 'Teaching Assistant',
+            org: 'Universidad Torcuato Di Tella (UTDT)',
+            period: 'Actualidad / Present',
+            descEs: 'Docencia auxiliar y acompañamiento académico a estudiantes.',
+            descEn: 'Teaching assistance and academic support for undergraduate students.',
+          },
+          {
+            id: 'cv-tumo',
+            roleEs: 'Experiencia en Educación Tecnológica',
+            roleEn: 'Technology Education Experience',
+            org: 'TUMO Buenos Aires',
+            period: '',
+            descEs: 'Participación en programas de formación tecnológica y aprendizaje práctico.',
+            descEn: 'Involvement in hands-on technology education and youth learning programs.',
+          },
+          {
+            id: 'cv-ieee-uba',
+            roleEs: 'Liderazgo y Coordinación de Capítulos',
+            roleEn: 'Branch Leadership & Chapter Coordination',
+            org: 'IEEE Student Branch — UBA (FIUBA)',
+            period: '',
+            descEs: 'Coordinación de iniciativas estudiantiles y capítulos técnicos (AP-S, BTS, ComSoc, Computer Society, EPS, MTT-S, PES), con proyección hacia IEEE Global.',
+            descEn: 'Coordination of student initiatives and technical chapters (AP-S, BTS, ComSoc, Computer Society, EPS, MTT-S, PES), with an outlook toward IEEE Global roles.',
+          },
+          {
+            id: 'cv-fiuba',
+            roleEs: 'Estudios de Grado en Ingeniería',
+            roleEn: 'Undergraduate Engineering Studies',
+            org: 'FIUBA — Universidad de Buenos Aires',
+            period: 'En curso / In progress',
+            descEs: 'Cursada y exámenes en Álgebra, Física de Partículas y Análisis Matemático (Cálculo).',
+            descEn: 'Coursework and exams in Algebra, Particle Physics, and Calculus.',
+          },
+        ],
+        volunteeringItems: [
+          {
+            id: 'vol-ieee',
+            titleEs: 'Organización de Eventos y Divulgación',
+            titleEn: 'Event Organization & Outreach',
+            org: 'IEEE UBA Student Branch',
+            period: 'En curso / Ongoing',
+            descEs: 'Coordinación de jornadas técnicas, charlas y actividades para la comunidad estudiantil (incluyendo IEEE Day).',
+            descEn: 'Coordination of technical talks, workshops, and student community activities (including IEEE Day).',
+          },
+          {
+            id: 'vol-yota',
+            titleEs: 'Actividades Juveniles de Radioafición',
+            titleEn: 'Youth Amateur Radio Activities',
+            org: 'YOTA Argentina / Radio Club Argentino',
+            period: 'En curso / Ongoing',
+            descEs: 'Difusión de la radioafición y acompañamiento a nuevos interesados.',
+            descEn: 'Promoting amateur radio and welcoming newcomers.',
+          },
+        ],
+        honorsItems: [],
+        hobbies: [
+          { es: 'Filatelia', en: 'Philately' },
+          { es: 'Radioafición', en: 'Amateur Radio' },
+          { es: 'Electrónica', en: 'Electronics' },
+        ],
+        newsMediaItems: [],
+        customLinks: [
+          {
+            id: 'lnk-proyecto',
+            labelEs: 'Proyecto destacado',
+            labelEn: 'Featured Project',
+            url: 'https://github.com/',
+            slug: 'proyecto',
+            isPublic: false,
+          },
+        ],
+      };
+
+      let data = loadDraft();
+      let previewLang = 'es';
+
+      function loadDraft() {
+        try {
+          const raw = localStorage.getItem(DRAFT_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+          return normalizeData(JSON.parse(raw));
+        } catch (err) {
+          return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+      }
+
+      function normalizeData(obj) {
+        const merged = { ...JSON.parse(JSON.stringify(DEFAULT_DATA)), ...(obj || {}) };
+        merged.hobbies = (Array.isArray(merged.hobbies) ? merged.hobbies : []).map((h) => {
+          if (typeof h === 'string') return { es: h, en: '' };
+          return { es: String((h && h.es) || ''), en: String((h && h.en) || '') };
+        });
+        merged.customLinks = (Array.isArray(merged.customLinks) ? merged.customLinks : []).map((l) => ({
+          ...l,
+          isPublic: l.isPublic !== false,
+        }));
+        return merged;
+      }
+
+      function saveDraft() {
+        try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch (err) {}
+      }
+
+      function esc(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function safeUrl(url) {
+        const t = String(url || '').trim();
+        return /^https?:\/\//i.test(t) ? t : '';
+      }
+
+      function extractYt(url) {
+        const m = String(url || '').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/);
+        return (m && m[1]) ? m[1] : '';
+      }
+
+      let toastTimer = null;
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      }
+
+      // Auth
+      function enterAdmin() {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('admin-app').classList.remove('hidden');
+        renderEditor();
+        loadRemoteDataJson();
+      }
+
+      try {
+        if (sessionStorage.getItem(SESSION_KEY) === '1') enterAdmin();
+      } catch (err) {}
+
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pw = document.getElementById('pw-input').value;
+        if (pw === ADMIN_PASSWORD) {
+          try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (err) {}
+          document.getElementById('login-error').classList.add('hidden');
+          enterAdmin();
+        } else {
+          document.getElementById('login-error').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', () => {
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (err) {}
+        document.getElementById('pw-input').value = '';
+        document.getElementById('admin-app').classList.add('hidden');
+        document.getElementById('login-screen').classList.remove('hidden');
+      });
+
+      async function loadRemoteDataJson() {
+        if (!/^https?:$/i.test(window.location.protocol)) return;
+        try {
+          if (localStorage.getItem(DRAFT_KEY)) return;
+          const resp = await fetch('./data.json', { cache: 'no-store' });
+          if (!resp.ok) return;
+          const remote = await resp.json();
+          if (remote && typeof remote === 'object') {
+            data = normalizeData(remote);
+            renderEditor();
+            toast('data.json cargado.');
+          }
+        } catch (err) {}
+      }
+
+      // Download Redirect HTML helper
+      function downloadRedirectHtml(slug, targetUrl) {
+        const safe = safeUrl(targetUrl);
+        if (!safe) return;
+        const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url=${safe}"><link rel="canonical" href="${safe}"><title>Redirigiendo...</title><script>window.location.replace(${JSON.stringify(safe)});<\/script></head><body><p>Redirigiendo a <a href="${safe}">${safe}</a>...</p></body></html>`;
+        const blob = new Blob([html], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${slug || 'redirect'}-index.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast(`Subilo como ${slug}/index.html`);
+      }
+
+      // Generic modal helper
+      const modal = document.getElementById('item-modal');
+      const modalForm = document.getElementById('modal-form');
+      document.getElementById('modal-close-btn').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      function openEditorModal(title, fieldsHtml, onSubmit) {
+        document.getElementById('modal-title').textContent = title;
+        modalForm.innerHTML = fieldsHtml + `
+          <div class="flex justify-end gap-2 border-t border-slate-200 pt-3">
+            <button type="button" id="m-cancel" class="rounded-xl border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Cancelar</button>
+            <button type="submit" class="rounded-xl bg-navy-900 px-5 py-2 text-xs font-semibold text-white hover:bg-navy-800">Guardar</button>
+          </div>
+        `;
+        document.getElementById('m-cancel').onclick = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+        modalForm.onsubmit = (e) => {
+          e.preventDefault();
+          onSubmit(new FormData(modalForm));
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          saveDraft();
+          renderEditor();
+          toast('Guardado.');
+        };
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function renderEditor() {
+        document.getElementById('cfg-email').value = data.contactEmail || '';
+        document.getElementById('cfg-ig').value = (data.socialLinks && data.socialLinks.instagram) || '';
+        document.getElementById('cfg-li').value = (data.socialLinks && data.socialLinks.linkedin) || '';
+
+        // Links
+        const lEl = document.getElementById('admin-links-list');
+        lEl.innerHTML = data.customLinks.map((l) => `
+          <div class="rounded-xl border ${l.isPublic !== false ? 'border-slate-200 bg-slate-50' : 'border-amber-300 bg-amber-50/70'} p-4">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="truncate text-sm font-bold text-navy-900">${esc(l.labelEs)}</p>
+                ${l.labelEn ? `<p class="truncate text-xs text-slate-500">${esc(l.labelEn)}</p>` : ''}
+                <p class="mt-1 truncate text-[11px] text-slate-500">${esc(l.url)}</p>
+                ${l.slug ? `<p class="mt-1 font-mono text-[11px] text-navy-800">/${esc(l.slug)}</p>` : ''}
+              </div>
+              <div class="flex shrink-0 gap-1">
+                <button data-edit-link="${esc(l.id)}" type="button" class="rounded-lg p-1 text-slate-500 hover:bg-white"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
+                <button data-del-link="${esc(l.id)}" type="button" class="rounded-lg p-1 text-slate-500 hover:bg-rose-50 hover:text-rose-600"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
+              </div>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-2.5">
+              <button data-toggle-pub="${esc(l.id)}" type="button" class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${l.isPublic !== false ? 'bg-signal-500/15 text-signal-600' : 'bg-amber-200/70 text-amber-900'}">
+                <i data-lucide="${l.isPublic !== false ? 'eye' : 'eye-off'}" class="h-3 w-3"></i>
+                ${l.isPublic !== false ? 'Visible al público' : 'Oculto al público'}
+              </button>
+              ${l.slug ? `<button data-dl-redir="${esc(l.id)}" type="button" class="text-[11px] font-semibold text-navy-800 hover:underline">Redirect HTML</button>` : ''}
+            </div>
+          </div>
+        `).join('') || `<p class="text-xs text-slate-500">Sin links todavía.</p>`;
+
+        lEl.querySelectorAll('[data-toggle-pub]').forEach((b) => b.onclick = () => {
+          const item = data.customLinks.find((x) => x.id === b.getAttribute('data-toggle-pub'));
+          if (item) { item.isPublic = item.isPublic === false; saveDraft(); renderEditor(); }
+        });
+        lEl.querySelectorAll('[data-edit-link]').forEach((b) => b.onclick = () => {
+          const item = data.customLinks.find((x) => x.id === b.getAttribute('data-edit-link'));
+          if (item) editLinkModal(item);
+        });
+        lEl.querySelectorAll('[data-del-link]').forEach((b) => b.onclick = () => {
+          const id = b.getAttribute('data-del-link');
+          data.customLinks = data.customLinks.filter((x) => x.id !== id);
+          saveDraft(); renderEditor();
+        });
+        lEl.querySelectorAll('[data-dl-redir]').forEach((b) => b.onclick = () => {
+          const item = data.customLinks.find((x) => x.id === b.getAttribute('data-dl-redir'));
+          if (item) downloadRedirectHtml(item.slug, item.url);
+        });
+
+        // Hobbies (ES / EN)
+        const hEl = document.getElementById('admin-hobbies-list');
+        hEl.innerHTML = data.hobbies.map((h, idx) => `
+          <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-navy-900">
+            <span>${esc(h.es)}${h.en ? ` <span class="text-slate-400">/</span> ${esc(h.en)}` : ''}</span>
+            <button data-del-hobby="${idx}" type="button" class="text-slate-400 hover:text-rose-600"><i data-lucide="x" class="h-3.5 w-3.5"></i></button>
+          </span>
+        `).join('');
+        hEl.querySelectorAll('[data-del-hobby]').forEach((b) => b.onclick = () => {
+          data.hobbies.splice(Number(b.getAttribute('data-del-hobby')), 1);
+          saveDraft(); renderEditor();
+        });
+
+        // CV
+        const cvEl = document.getElementById('admin-cv-list');
+        cvEl.innerHTML = data.cvItems.map((i) => `
+          <div class="flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+            <div>
+              <p class="text-sm font-bold text-navy-900">${esc(i.roleEs)} <span class="font-normal text-slate-400">/ ${esc(i.roleEn || '')}</span></p>
+              <p class="text-xs text-slate-600">${esc(i.org)} ${i.period ? '· ' + esc(i.period) : ''}</p>
+            </div>
+            <div class="flex shrink-0 gap-1">
+              <button data-edit-cv="${esc(i.id)}" type="button" class="rounded-lg p-1 text-slate-500 hover:bg-white"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
+              <button data-del-cv="${esc(i.id)}" type="button" class="rounded-lg p-1 text-slate-500 hover:bg-rose-50 hover:text-rose-600"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
+            </div>
+          </div>
+        `).join('') || `<p class="text-xs text-slate-500">Sin ítems.</p>`;
+        cvEl.querySelectorAll('[data-edit-cv]').forEach((b) => b.onclick = () => editCvModal(data.cvItems.find((x) => x.id === b.getAttribute('data-edit-cv'))));
+        cvEl.querySelectorAll('[data-del-cv]').forEach((b) => b.onclick = () => {
+          data.cvItems = data.cvItems.filter((x) => x.id !== b.getAttribute('data-del-cv'));
+          saveDraft(); renderEditor();
+        });
+
+        // Volunteering
+        const vEl = document.getElementById('admin-vol-list');
+        vEl.innerHTML = data.volunteeringItems.map((i) => `
+          <div class="flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+            <div>
+              <p class="text-sm font-bold text-navy-900">${esc(i.titleEs)}</p>
+              <p class="text-xs text-slate-600">${esc(i.org)} ${i.period ? '· ' + esc(i.period) : ''}</p>
+            </div>
+            <div class="flex shrink-0 gap-1">
+              <button data-edit-vol="${esc(i.id)}" type="button" class="rounded-lg p-1 text-slate-500 hover:bg-white"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
+              <button data-del-vol="${esc(i.id)}" type="button" class="rounded-lg p-1 text-slate-500 hover:bg-rose-50 hover:text-rose-600"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
+            </div>
+          </div>
+        `).join('') || `<p class="text-xs text-slate-500">Sin ítems.</p>`;
+        vEl.querySelectorAll('[data-edit-vol]').forEach((b) => b.onclick = () => editVolModal(data.volunteeringItems.find((x) => x.id === b.getAttribute('data-edit-vol'))));
+        vEl.querySelectorAll('[data-del-vol]').forEach((b) => b.onclick = () => {
+          data.volunteeringItems = data.volunteeringItems.filter((x) => x.id !== b.getAttribute('data-del-vol'));
+          saveDraft(); renderEditor();
+        });
+
+        // Honors
+        const honEl = document.getElementById('admin-honors-list');
+        honEl.innerHTML = data.honorsItems.map((i) => `
+          <div class="flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+            <div>
+              <p class="text-sm font-bold text-navy-900">${esc(i.titleEs)}</p>
+              <p class="text-xs text-slate-600">${esc(i.issuer || '')} ${i.year ? '· ' + esc(i.year) : ''}</p>
+            </div>
+            <div class="flex shrink-0 gap-1">
+              <button data-edit-hon="${esc(i.id)}" type="button" class="rounded-lg p-1 text-slate-500 hover:bg-white"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
+              <button data-del-hon="${esc(i.id)}" type="button" class="rounded-lg p-1 text-slate-500 hover:bg-rose-50 hover:text-rose-600"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
+            </div>
+          </div>
+        `).join('') || `<p class="text-xs text-slate-500">Sin reconocimientos.</p>`;
+        honEl.querySelectorAll('[data-edit-hon]').forEach((b) => b.onclick = () => editHonorModal(data.honorsItems.find((x) => x.id === b.getAttribute('data-edit-hon'))));
+        honEl.querySelectorAll('[data-del-hon]').forEach((b) => b.onclick = () => {
+          data.honorsItems = data.honorsItems.filter((x) => x.id !== b.getAttribute('data-del-hon'));
+          saveDraft(); renderEditor();
+        });
+
+        // News/Media
+        const nEl = document.getElementById('admin-news-list');
+        nEl.innerHTML = data.newsMediaItems.map((i) => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-xs font-semibold text-signal-600">${esc(i.outlet || '')} ${i.date ? '· ' + esc(i.date) : ''}</p>
+                <p class="text-sm font-bold text-navy-900">${esc(i.titleEs)}</p>
+                ${extractYt(i.youtubeUrl) ? `<span class="mt-1 inline-flex rounded bg-rose-100 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700">YouTube embed</span>` : ''}
+              </div>
+              <div class="flex shrink-0 gap-1">
+                <button data-edit-news="${esc(i.id)}" type="button" class="rounded-lg p-1 text-slate-500 hover:bg-white"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
+                <button data-del-news="${esc(i.id)}" type="button" class="rounded-lg p-1 text-slate-500 hover:bg-rose-50 hover:text-rose-600"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
+              </div>
+            </div>
+          </div>
+        `).join('') || `<p class="text-xs text-slate-500">Sin items en News/Media.</p>`;
+        nEl.querySelectorAll('[data-edit-news]').forEach((b) => b.onclick = () => editNewsModal(data.newsMediaItems.find((x) => x.id === b.getAttribute('data-edit-news'))));
+        nEl.querySelectorAll('[data-del-news]').forEach((b) => b.onclick = () => {
+          data.newsMediaItems = data.newsMediaItems.filter((x) => x.id !== b.getAttribute('data-del-news'));
+          saveDraft(); renderEditor();
+        });
+
+        refreshIcons();
+      }
+
+      // Modals for each entity
+      function editLinkModal(item = null) {
+        openEditorModal(item ? 'Editar link' : 'Nuevo link / redirect', `
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div><label class="text-xs font-semibold">Nombre (ES) *</label><input name="labelEs" required value="${esc(item ? item.labelEs : '')}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+            <div><label class="text-xs font-semibold">Label (EN)</label><input name="labelEn" value="${esc(item ? item.labelEn : '')}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          </div>
+          <div><label class="text-xs font-semibold">URL destino *</label><input name="url" type="url" required value="${esc(item ? item.url : '')}" placeholder="https://..." class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          <div><label class="text-xs font-semibold">Slug corto (ej. proyecto → /proyecto)</label><input name="slug" value="${esc(item ? item.slug : '')}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-sm" /></div>
+          <label class="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-navy-900">
+            <input name="isPublic" type="checkbox" ${(!item || item.isPublic !== false) ? 'checked' : ''} class="h-4 w-4 rounded border-slate-300 text-signal-600" />
+            Mostrar en la página pública (Links)
+          </label>
+        `, (fd) => {
+          const url = safeUrl(fd.get('url'));
+          if (!url) return;
+          const obj = {
+            id: item ? item.id : 'lnk-' + Date.now(),
+            labelEs: String(fd.get('labelEs') || '').trim(),
+            labelEn: String(fd.get('labelEn') || '').trim(),
+            url,
+            slug: String(fd.get('slug') || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, ''),
+            isPublic: fd.get('isPublic') === 'on',
+          };
+          data.customLinks = item ? data.customLinks.map((x) => (x.id === item.id ? obj : x)) : [obj, ...data.customLinks];
+        });
+      }
+
+      function editCvModal(item = null) {
+        openEditorModal(item ? 'Editar ítem CV' : 'Nuevo ítem CV', `
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div><label class="text-xs font-semibold">Rol (ES) *</label><input name="roleEs" required value="${esc(item ? item.roleEs : '')}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+            <div><label class="text-xs font-semibold">Role (EN)</label><input name="roleEn" value="${esc(item ? item.roleEn : '')}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div><label class="text-xs font-semibold">Institución *</label><input name="org" required value="${esc(item ? item.org : '')}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+            <div><label class="text-xs font-semibold">Período</label><input name="period" value="${esc(item ? item.period : '')}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          </div>
+          <div><label class="text-xs font-semibold">Descripción (ES)</label><textarea name="descEs" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">${esc(item ? item.descEs : '')}</textarea></div>
+          <div><label class="text-xs font-semibold">Description (EN)</label><textarea name="descEn" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">${esc(item ? item.descEn : '')}</textarea></div>
+        `, (fd) => {
+          const obj = {
+            id: item ? item.id : 'cv-' + Date.now(),
+            roleEs: String(fd.get('roleEs') || '').trim(),
+            roleEn: String(fd.get('roleEn') || '').trim(),
+            org: String(fd.get('org') || '').trim(),
+            period: String(fd.get('period') || '').trim(),
+            descEs: String(fd.get('descEs') || '').trim(),
+            descEn: String(fd.get('descEn') || '').trim(),
+          };
+          data.cvItems = item ? data.cvItems.map((x) => (x.id === item.id ? obj : x)) : [obj, ...data.cvItems];
+        });
+      }
+
+      function editVolModal(item = null) {
+        openEditorModal(item ? 'Editar voluntariado' : 'Nuevo voluntariado', `
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div><label class="text-xs font-semibold">Título (ES) *</label><input name="titleEs" required value="${esc(item ? item.titleEs : '')}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+            <div><label class="text-xs font-semibold">Title (EN)</label><input name="titleEn" value="${esc(item ? item.titleEn : '')}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div><label class="text-xs font-semibold">Organización *</label><input name="org" required value="${esc(item ? item.org : '')}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+            <div><label class="text-xs font-semibold">Período</label><input name="period" value="${esc(item ? item.period : '')}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          </div>
+          <div><label class="text-xs font-semibold">Descripción (ES)</label><textarea name="descEs" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">${esc(item ? item.descEs : '')}</textarea></div>
+          <div><label class="text-xs font-semibold">Description (EN)</label><textarea name="descEn" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">${esc(item ? item.descEn : '')}</textarea></div>
+        `, (fd) => {
+          const obj = {
+            id: item ? item.id : 'vol-' + Date.now(),
+            titleEs: String(fd.get('titleEs') || '').trim(),
+            titleEn: String(fd.get('titleEn') || '').trim(),
+            org: String(fd.get('org') || '').trim(),
+            period: String(fd.get('period') || '').trim(),
+            descEs: String(fd.get('descEs') || '').trim(),
+            descEn: String(fd.get('descEn') || '').trim(),
+          };
+          data.volunteeringItems = item ? data.volunteeringItems.map((x) => (x.id === item.id ? obj : x)) : [obj, ...data.volunteeringItems];
+        });
+      }
+
+      function editHonorModal(item = null) {
+        openEditorModal(item ? 'Editar honor' : 'Nuevo reconocimiento', `
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div><label class="text-xs font-semibold">Título (ES) *</label><input name="titleEs" required value="${esc(item ? item.titleEs : '')}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+            <div><label class="text-xs font-semibold">Title (EN)</label><input name="titleEn" value="${esc(item ? item.titleEn : '')}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div><label class="text-xs font-semibold">Otorgado por</label><input name="issuer" value="${esc(item ? item.issuer : '')}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+            <div><label class="text-xs font-semibold">Año</label><input name="year" value="${esc(item ? item.year : '')}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          </div>
+          <div><label class="text-xs font-semibold">Detalle (ES)</label><textarea name="descEs" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">${esc(item ? item.descEs : '')}</textarea></div>
+          <div><label class="text-xs font-semibold">Detail (EN)</label><textarea name="descEn" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">${esc(item ? item.descEn : '')}</textarea></div>
+        `, (fd) => {
+          const obj = {
+            id: item ? item.id : 'hon-' + Date.now(),
+            titleEs: String(fd.get('titleEs') || '').trim(),
+            titleEn: String(fd.get('titleEn') || '').trim(),
+            issuer: String(fd.get('issuer') || '').trim(),
+            year: String(fd.get('year') || '').trim(),
+            descEs: String(fd.get('descEs') || '').trim(),
+            descEn: String(fd.get('descEn') || '').trim(),
+          };
+          data.honorsItems = item ? data.honorsItems.map((x) => (x.id === item.id ? obj : x)) : [obj, ...data.honorsItems];
+        });
+      }
+
+      function editNewsModal(item = null) {
+        const linksText = item && Array.isArray(item.links) ? item.links.map((l) => `${l.label || 'Link'} | ${l.url}`).join('\n') : '';
+        openEditorModal(item ? 'Editar News/Media' : 'Nuevo News/Media', `
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div><label class="text-xs font-semibold">Título (ES) *</label><input name="titleEs" required value="${esc(item ? item.titleEs : '')}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+            <div><label class="text-xs font-semibold">Title (EN)</label><input name="titleEn" value="${esc(item ? item.titleEn : '')}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div><label class="text-xs font-semibold">Medio</label><input name="outlet" value="${esc(item ? item.outlet : '')}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+            <div><label class="text-xs font-semibold">Fecha</label><input name="date" type="date" value="${esc(item ? item.date : new Date().toISOString().slice(0, 10))}" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          </div>
+          <div><label class="text-xs font-semibold">URL de YouTube (opcional)</label><input name="youtubeUrl" type="url" value="${esc(item ? item.youtubeUrl : '')}" placeholder="https://youtu.be/..." class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          <div><label class="text-xs font-semibold">Links externos (uno por línea: Etiqueta | https://...)</label><textarea name="links" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-xs">${esc(linksText)}</textarea></div>
+          <div><label class="text-xs font-semibold">Resumen (ES)</label><textarea name="summaryEs" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">${esc(item ? item.summaryEs : '')}</textarea></div>
+          <div><label class="text-xs font-semibold">Summary (EN)</label><textarea name="summaryEn" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">${esc(item ? item.summaryEn : '')}</textarea></div>
+        `, (fd) => {
+          const links = String(fd.get('links') || '').split('\n').map((l) => l.trim()).filter(Boolean).map((line) => {
+            if (line.includes('|')) {
+              const p = line.split('|');
+              return { label: p[0].trim(), url: safeUrl(p.slice(1).join('|').trim()) };
+            }
+            return { label: 'Link', url: safeUrl(line) };
+          }).filter((l) => l.url);
+          const obj = {
+            id: item ? item.id : 'news-' + Date.now(),
+            titleEs: String(fd.get('titleEs') || '').trim(),
+            titleEn: String(fd.get('titleEn') || '').trim(),
+            outlet: String(fd.get('outlet') || '').trim(),
+            date: String(fd.get('date') || ''),
+            youtubeUrl: safeUrl(fd.get('youtubeUrl')),
+            links,
+            summaryEs: String(fd.get('summaryEs') || '').trim(),
+            summaryEn: String(fd.get('summaryEn') || '').trim(),
+          };
+          data.newsMediaItems = item ? data.newsMediaItems.map((x) => (x.id === item.id ? obj : x)) : [obj, ...data.newsMediaItems];
+        });
+      }
+
+      // Wire buttons
+      document.getElementById('save-cfg-btn').addEventListener('click', () => {
+        data.contactEmail = document.getElementById('cfg-email').value.trim();
+        data.socialLinks = {
+          instagram: safeUrl(document.getElementById('cfg-ig').value.trim()) || 'https://instagram.com/',
+          linkedin: safeUrl(document.getElementById('cfg-li').value.trim()) || 'https://linkedin.com/',
+        };
+        saveDraft(); toast('Contacto y redes guardados.');
+      });
+      document.getElementById('add-link-btn').addEventListener('click', () => editLinkModal(null));
+      document.getElementById('add-cv-btn').addEventListener('click', () => editCvModal(null));
+      document.getElementById('add-vol-btn').addEventListener('click', () => editVolModal(null));
+      document.getElementById('add-honor-btn').addEventListener('click', () => editHonorModal(null));
+      document.getElementById('add-news-btn').addEventListener('click', () => editNewsModal(null));
+
+      document.getElementById('admin-hobby-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const es = document.getElementById('hobby-es-input').value.trim();
+        const en = document.getElementById('hobby-en-input').value.trim();
+        if (!es) return;
+        data.hobbies.push({ es, en });
+        document.getElementById('hobby-es-input').value = '';
+        document.getElementById('hobby-en-input').value = '';
+        saveDraft(); renderEditor(); toast('Hobby agregado.');
+      });
+
+      // Import / Export JSON
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'data.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast('data.json descargado.');
+      });
+
+      document.getElementById('import-json-input').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            data = normalizeData(JSON.parse(String(r.result || '{}')));
+            saveDraft(); renderEditor(); renderPreview();
+            toast('data.json importado.');
+          } catch (err) {
+            toast('JSON inválido.');
+          }
+          e.target.value = '';
+        };
+        r.readAsText(f);
+      });
+
+      // Preview toggle
+      let inPreview = false;
+      function renderPreview() {
+        const pick = (es, en) => (previewLang === 'en' ? (en || es || '') : (es || en || ''));
+        const pubLinks = data.customLinks.filter((l) => l.isPublic !== false);
+        document.getElementById('preview-content').innerHTML = `
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Hobbies (${previewLang.toUpperCase()})</h3>
+            <div class="mt-2 flex flex-wrap gap-2">${data.hobbies.map((h) => `<span class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm">${esc(pick(h.es, h.en))}</span>`).join('')}</div>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Links Públicos (${pubLinks.length} de ${data.customLinks.length})</h3>
+            <div class="mt-2 grid gap-2 sm:grid-cols-2">${pubLinks.map((l) => `<div class="rounded-xl border border-slate-200 p-3 text-sm font-semibold">${esc(pick(l.labelEs, l.labelEn))} ${l.slug ? `<span class="font-mono text-xs text-slate-400">/${esc(l.slug)}</span>` : ''}</div>`).join('') || '<p class="text-xs text-slate-500">Ninguno visible al público.</p>'}</div>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">CV (${data.cvItems.length})</h3>
+            <div class="mt-2 space-y-2">${data.cvItems.map((i) => `<div class="rounded-xl border border-slate-200 p-3"><p class="text-sm font-bold">${esc(pick(i.roleEs, i.roleEn))}</p><p class="text-xs text-slate-500">${esc(i.org)}</p></div>`).join('')}</div>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">News/Media (${data.newsMediaItems.length})</h3>
+            <div class="mt-2 space-y-2">${data.newsMediaItems.map((i) => `<div class="rounded-xl border border-slate-200 p-3"><p class="text-sm font-bold">${esc(pick(i.titleEs, i.titleEn))}</p><p class="text-xs text-slate-500">${esc(i.outlet || '')}</p></div>`).join('') || '<p class="text-xs text-slate-500">Sin items.</p>'}</div>
+          </div>
+        `;
+      }
+
+      document.getElementById('toggle-preview-btn').addEventListener('click', () => {
+        inPreview = !inPreview;
+        document.getElementById('editor-view').classList.toggle('hidden', inPreview);
+        document.getElementById('preview-view').classList.toggle('hidden', !inPreview);
+        document.getElementById('toggle-preview-label').textContent = inPreview ? 'Volver al editor' : 'Vista previa';
+        if (inPreview) renderPreview();
+      });
+      document.getElementById('prev-es-btn').addEventListener('click', () => { previewLang = 'es'; renderPreview(); });
+      document.getElementById('prev-en-btn').addEventListener('click', () => { previewLang = 'en'; renderPreview(); });
+    })();
+  </script>
+</body>
+</html>
