@@ -1,8 +1,8 @@
 {
-  "contactEmail": "tu-correo@ejemplo.com",
+  "contactEmail": "franco@francochioato.com.ar",
   "socialLinks": {
-    "instagram": "https://instagram.com/",
-    "linkedin": "https://linkedin.com/"
+    "instagram": "https://instagram.com/fchioato",
+    "linkedin": "https://linkedin.com/in/franco-chioato"
   },
   "cvItems": [
     {
@@ -11,8 +11,8 @@
       "roleEn": "Teaching Assistant",
       "org": "Universidad Torcuato Di Tella (UTDT)",
       "period": "Actualidad / Present",
-      "descEs": "Docencia auxiliar y acompañamiento académico a estudiantes.",
-      "descEn": "Teaching assistance and academic support for undergraduate students."
+      "descEs": "Docencia auxiliar y acompañamiento académico a estudiantes en POD - Programación Orientada al Diseño, de la licenciatura en Diseño.",
+      "descEn": "Teaching assistance and academic support for undergraduate students in the \"Design-Oriented Programming\" subject, from the Design Degree."
     },
     {
       "id": "cv-tumo",
@@ -43,6 +43,15 @@
     }
   ],
   "volunteeringItems": [
+    {
+      "id": "vol-1798500769187",
+      "titleEs": "Voluntario",
+      "titleEn": "Volunteer",
+      "org": "Roboteam / IEEE Women in Engineering Argentina",
+      "period": "En curso / Ongoing",
+      "descEs": "",
+      "descEn": ""
+    },
     {
       "id": "vol-ieee",
       "titleEs": "Organización de Eventos y Divulgación",
@@ -77,15 +86,18 @@
       "en": "Electronics"
     }
   ],
-  "newsMediaItems": [],
-  "customLinks": [
+  "newsMediaItems": [
     {
-      "id": "lnk-proyecto",
-      "labelEs": "Proyecto destacado",
-      "labelEn": "Featured Project",
-      "url": "https://github.com/",
-      "slug": "proyecto",
-      "isPublic": false
+      "id": "news-1798500889641",
+      "titleEs": "Contacto radial con Astronauta - ARISS",
+      "titleEn": "Astronaut Radio Contact - Ariss",
+      "outlet": "9 News Colorado",
+      "date": "2025-07-10",
+      "youtubeUrl": "https://youtu.be/B-8vFVnK66Q",
+      "links": [],
+      "summaryEs": "",
+      "summaryEn": ""
     }
-  ]
+  ],
+  "customLinks": []
 }
