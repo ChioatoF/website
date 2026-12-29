@@ -625,7 +625,12 @@
               </div>
             </div>
             <div class="mt-2 flex flex-wrap gap-1.5">
-              ${(Array.isArray(g.items) ? g.items : []).map((it) => `<span class="rounded-md bg-white px-2 py-0.5 text-[11px] ring-1 ring-slate-200">${esc(it)}</span>`).join('')}
+              ${(Array.isArray(g.items) ? g.items : []).map((it) => {
+                const txt = (it && typeof it === 'object')
+                  ? (it.es + (it.en ? ' / ' + it.en : ''))
+                  : String(it ?? '');
+                return `<span class="rounded-md bg-white px-2 py-0.5 text-[11px] ring-1 ring-slate-200">${esc(txt)}</span>`;
+              }).join('')}
             </div>
           </div>
         `).join('');
@@ -816,21 +821,31 @@
       }
 
       function editSgModal(item = null) {
+        const itemsText = item && Array.isArray(item.items)
+          ? item.items.map((it) => (it && typeof it === 'object') ? (it.en ? `${it.es} | ${it.en}` : it.es) : String(it ?? '')).join('\n')
+          : '';
         openEditorModal(item ? 'Editar categoría' : 'Nueva categoría', `
           <div class="grid gap-3 sm:grid-cols-2">
             <div><label class="text-xs font-semibold">Título (ES) *</label><input name="titleEs" required value="${esc(item ? item.titleEs : '')}" placeholder="Ej. Herramientas" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
             <div><label class="text-xs font-semibold">Title (EN)</label><input name="titleEn" value="${esc(item ? item.titleEn : '')}" placeholder="e.g. Tools" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
           </div>
           <div>
-            <label class="text-xs font-semibold">Ítems (uno por línea)</label>
-            <textarea name="items" rows="4" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">${esc(item && Array.isArray(item.items) ? item.items.join('\n') : '')}</textarea>
+            <label class="text-xs font-semibold">Ítems (uno por línea — formato <code class="rounded bg-slate-100 px-1">Español | English</code> o solo texto si es igual)</label>
+            <textarea name="items" rows="4" placeholder="Electrónica | Electronics&#10;Impresión 3D | 3D Printing&#10;Arduino" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">${esc(itemsText)}</textarea>
           </div>
         `, (fd) => {
+          const parsedItems = String(fd.get('items') || '').split('\n').map((s) => s.trim()).filter(Boolean).map((line) => {
+            if (line.includes('|')) {
+              const parts = line.split('|');
+              return { es: parts[0].trim(), en: parts.slice(1).join('|').trim() };
+            }
+            return { es: line, en: '' };
+          });
           const obj = {
             id: item ? item.id : 'sg-' + Date.now(),
             titleEs: String(fd.get('titleEs') || '').trim(),
             titleEn: String(fd.get('titleEn') || '').trim(),
-            items: String(fd.get('items') || '').split('\n').map((s) => s.trim()).filter(Boolean),
+            items: parsedItems,
           };
           data.skillGroups = item ? data.skillGroups.map((x) => (x.id === item.id ? obj : x)) : [...data.skillGroups, obj];
         });
