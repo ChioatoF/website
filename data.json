@@ -18,7 +18,9 @@
     "subtitleEs": "Electrónica · Educación STEM · IEEE · Radioafición",
     "subtitleEn": "Electronics · STEM Education · IEEE · Amateur Radio",
     "bioEs": "Estudiante de ingeniería Electrónica en la Universidad de Buenos Aires (FIUBA), Educación STEM, Docente universitario asistente (UTDT), Miembro Estudiantil y Voluntario IEEE, Radioaficionado.",
-    "bioEn": "Electronics Engineering student at the University of Buenos Aires (FIUBA), STEM Education, Assistant University Teacher (UTDT), IEEE Student Member & Volunteer, Amateur Radio Operator."
+    "bioEn": "Electronics Engineering student at the University of Buenos Aires (FIUBA), STEM Education, Assistant University Teacher (UTDT), IEEE Student Member & Volunteer, Amateur Radio Operator.",
+    "photoPath": "/media/FrancoHead.webp",
+    "photoAlt": "Franco Chioato"
   },
   "contactEmail": "franco@francochioato.com.ar",
   "socialLinks": {
@@ -240,6 +242,7 @@
       "outlet": "Radio Club Argentino",
       "date": "2026-10-15",
       "youtubeUrl": "",
+      "imagePath": "media/PortadaRCA.png",
       "pdfPath": "media/Nota_RCA.pdf",
       "pdfLabelEs": "Descargar",
       "pdfLabelEn": "Download",
