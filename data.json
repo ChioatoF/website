@@ -1,4 +1,17 @@
 {
+  "meta": {
+    "title": "Franco Chioato",
+    "siteUrl": "https://francochioato.com.ar/",
+    "ogImage": "",
+    "descriptionEs": "Electrónica · Educación STEM · IEEE · Radioafición — Buenos Aires, Argentina",
+    "descriptionEn": "Electronics · STEM Education · IEEE · Amateur Radio — Buenos Aires, Argentina",
+    "faviconInitials": "FC",
+    "faviconBg": "#0f172a",
+    "faviconAccent": "#c97d4f"
+  },
+  "display": {
+    "hideEmptySections": true
+  },
   "hero": {
     "locationEs": "Buenos Aires, Argentina",
     "locationEn": "Buenos Aires, Argentina",
@@ -9,7 +22,7 @@
   },
   "contactEmail": "franco@francochioato.com.ar",
   "socialLinks": {
-    "instagram": "https://instagram.com/fchioato",
+    "instagram": "https://instagram.com/f.chioato",
     "linkedin": "https://linkedin.com/in/franco-chioato",
     "qrz": "https://www.qrz.com/db/LU3EFH",
     "qrzCallsign": "LU3EFH/KR4ESR"
@@ -20,15 +33,15 @@
       "icon": "cpu",
       "titleEs": "Electrónica",
       "titleEn": "Electronics",
-      "descEs": "Diseño de PCB, hardware electrónico y formación base en la Facultad de Ingeniería de la Universidad de Buenos Aires (FIUBA).",
-      "descEn": "PCB Design, electronic hardware, and foundational engineering studies at FIUBA (Faculty of Engineering, University of Buenos Aires)."
+      "descEs": "Electrónica general, Arduino, Diseño de PCB, hardware electrónico y formación base en la Facultad de Ingeniería de la Universidad de Buenos Aires (FIUBA). Impresión y diseño 3D.",
+      "descEn": "General Electronics, PCB Design, electronic hardware, and foundational engineering studies at FIUBA (Faculty of Engineering, University of Buenos Aires). 3D printing & designing."
     },
     {
       "id": "prof-ieee",
       "icon": "globe",
       "titleEs": "IEEE (Rama Estudiantil UBA y Global)",
       "titleEn": "IEEE (UBA Student Branch & Global)",
-      "descEs": "Miembro Estudiantil. Coordinación y liderazgo en la Rama Estudiantil IEEE UBA. Miembro del Board de Servicios para Miembros de la Sociedad de Comunicaciones (IEEE ComSoc)",
+      "descEs": "Miembro Estudiantil. Coordinación y liderazgo en la Rama Estudiantil IEEE UBA. Miembro del Board de Servicios para Miembros de la Sociedad de Comunicaciones (IEEE ComSoc).",
       "descEn": "Student Member. Leadership and coordination at the IEEE UBA Student Branch. Member of the IEEE Communications Society Board of Member Services (IEEE ComSoc)."
     },
     {
@@ -36,24 +49,24 @@
       "icon": "graduation-cap",
       "titleEs": "Educación",
       "titleEn": "Education",
-      "descEs": "Experiencia en TUMO Buenos Aires y actual rol como Profesor Auxiliar en la Universidad Torcuato Di Tella (UTDT).",
-      "descEn": "Experience at TUMO Buenos Aires and current role as Teaching Assistant at Universidad Torcuato Di Tella (UTDT)."
+      "descEs": "Experiencia en educación STEM. TUMO Buenos Aires y actual rol como Profesor Auxiliar en la Universidad Torcuato Di Tella (UTDT). Experiencia trabajando con Adultos, niños y adolescentes.",
+      "descEn": "Experience at TUMO Buenos Aires and current role as Teaching Assistant at Universidad Torcuato Di Tella (UTDT). Experience working with Adults, children & teenagers."
     },
     {
       "id": "prof-1798507947604",
       "icon": "terminal",
-      "titleEs": "Programación",
-      "titleEn": "Coding",
-      "descEs": "C++ , Python, JavaScript",
-      "descEn": "C++ , Python, JavaScript"
+      "titleEs": "Lenguajes de Programación",
+      "titleEn": "Programming Languages",
+      "descEs": "C, Python, JavaScript",
+      "descEn": "C, Python, JavaScript"
     },
     {
       "id": "prof-1798507979754",
-      "icon": "layers",
-      "titleEs": "Impresión 3D",
-      "titleEn": "3D Printing",
-      "descEs": "Impresión y herramientas de modelado y diseño",
-      "descEn": "3D Printing and 3D Modeling/Design Tools"
+      "icon": "zap",
+      "titleEs": "AI",
+      "titleEn": "AI",
+      "descEs": "Experiencia en el uso de Inteligencia Artificial Generativa, aplicada a electrónica, optimización de proyectos y flujos de trabajo.  Prompting.",
+      "descEn": "Experience with Generative AI, applied to electronics, optimizing workflows & projects. Prompting."
     },
     {
       "id": "prof-1798508158985",
@@ -69,14 +82,14 @@
       "id": "rad-1798508309437",
       "titleEs": "KR3ESR",
       "titleEn": "",
-      "descEs": "Licencia de radioaficionado clase GENERAL emitida por la FCC (Estados Unidos)",
+      "descEs": "Licencia de radioaficionado clase GENERAL emitida por la FCC (Estados Unidos).",
       "descEn": "FCC-issued Amateur Radio GENERAL Class License"
     },
     {
       "id": "rad-1798508406398",
       "titleEs": "LU3EFH",
       "titleEn": "",
-      "descEs": "Licencia de radioaficionado categoría NOVICIO emitida por ENACOM (Argentina). Poseedor del IARP (Permiso Internacional de Radioaficionado)",
+      "descEs": "Licencia de radioaficionado categoría NOVICIO emitida por ENACOM (Argentina). Poseedor del IARP (Permiso Internacional de Radioaficionado).",
       "descEn": "NOVICE Class Amateur Radio License issued by ENACOM (Argentina). International Amateur Radio Permit (IARP) holder."
     },
     {
@@ -109,12 +122,29 @@
   "skillGroups": [
     {
       "id": "sg-comp",
-      "titleEs": "Competencias principales",
-      "titleEn": "Core competencies",
+      "titleEs": "Habilidades Blandas",
+      "titleEn": "Soft skills",
       "items": [
-        "Electrónica",
-        "Impresión 3D",
-        "Arduino"
+        {
+          "es": "Trabajo en equipo",
+          "en": "Teamwork"
+        },
+        {
+          "es": "Gestión de proyectos",
+          "en": "Project Management"
+        },
+        {
+          "es": "Liderazgo",
+          "en": "Leadership"
+        },
+        {
+          "es": "Organización y producción de eventos",
+          "en": "Event production"
+        },
+        {
+          "es": "Relaciones Institucionales",
+          "en": "Institutional Affairs"
+        }
       ]
     }
   ],
@@ -192,6 +222,14 @@
     {
       "es": "Música Clásica",
       "en": "Classical Music"
+    },
+    {
+      "es": "Viajes",
+      "en": "Travel"
+    },
+    {
+      "es": "Exploración Espacial",
+      "en": "Space Exploration"
     }
   ],
   "newsMediaItems": [
