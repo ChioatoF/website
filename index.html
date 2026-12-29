@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Franco Chioato</title>
+  <meta name="description" content="Electrónica · Educación STEM · IEEE · Radioafición — Buenos Aires, Argentina" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Franco Chioato" />
+  <meta property="og:description" content="Electrónica · Educación STEM · IEEE · Radioafición — Buenos Aires, Argentina" />
+  <meta property="og:url" content="https://francochioato.com.ar/" />
+  <meta name="twitter:card" content="summary" />
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='28' font-weight='800' fill='%23ffffff'%3EFC%3C/text%3E%3Crect x='14' y='49' width='36' height='3.5' rx='2' fill='%23c97d4f'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -259,7 +266,7 @@
             <p data-i18n="radio_eyebrow" class="text-xs font-semibold uppercase tracking-widest text-copper-400">Comunicaciones</p>
             <h2 data-i18n="radio_title" class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Radioafición · YOTA Argentina · Radio Club Argentino</h2>
             <p data-i18n="radio_desc" class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-              Participación activa en la comunidad de radioaficionados, promoción de jóvenes en la radio a través de YOTA Argentina, vinculación institucional con el Radio Club Argentino y desarrollo de la iniciativa UBA Radio.
+              Participación activa en la comunidad de radioaficionados, promoción de jóvenes en la radio a través de YOTA Argentina y vinculación institucional con el Radio Club Argentino.
             </p>
             <a id="qrz-link" href="https://www.qrz.com/db/LU3EFH" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 rounded-xl border border-copper-400/40 bg-copper-500/15 px-4 py-2.5 text-sm font-semibold text-copper-400 transition hover:bg-copper-500/25 hover:text-white">
               <i data-lucide="radio" class="h-4 w-4"></i>
@@ -395,7 +402,7 @@
           profile_desc: 'Los pilares principales que combinan mi formación técnica, vida universitaria y experiencia docente.',
           radio_eyebrow: 'Comunicaciones',
           radio_title: 'Radioafición · YOTA Argentina · Radio Club Argentino',
-          radio_desc: 'Participación activa en la comunidad de radioaficionados, promoción de jóvenes en la radio a través de YOTA Argentina, vinculación institucional con el Radio Club Argentino y desarrollo de la iniciativa UBA Radio.',
+          radio_desc: 'Participación activa en la comunidad de radioaficionados, promoción de jóvenes en la radio a través de YOTA Argentina y vinculación institucional con el Radio Club Argentino.',
           cv_eyebrow: 'Trayectoria',
           cv_title: 'Currículum Vitae',
           cv_dl_btn: 'Descargar CV',
@@ -436,7 +443,7 @@
           profile_desc: 'The core pillars bridging my engineering studies, university life, and teaching experience.',
           radio_eyebrow: 'Communications',
           radio_title: 'Amateur Radio · YOTA Argentina · Radio Club Argentino',
-          radio_desc: 'Active participation in the amateur radio community, youth outreach through YOTA Argentina, institutional involvement with Radio Club Argentino, and the UBA Radio initiative.',
+          radio_desc: 'Active participation in the amateur radio community, youth outreach through YOTA Argentina, and institutional involvement with Radio Club Argentino.',
           cv_eyebrow: 'Background',
           cv_title: 'Curriculum Vitae',
           cv_dl_btn: 'Download CV',
@@ -464,6 +471,19 @@
       };
 
       const DEFAULT_DATA = {
+        meta: {
+          title: 'Franco Chioato',
+          descriptionEs: 'Electrónica · Educación STEM · IEEE · Radioafición — Buenos Aires, Argentina',
+          descriptionEn: 'Electronics · STEM Education · IEEE · Amateur Radio — Buenos Aires, Argentina',
+          siteUrl: 'https://francochioato.com.ar/',
+          ogImage: '',
+          faviconInitials: 'FC',
+          faviconBg: '#0f172a',
+          faviconAccent: '#c97d4f',
+        },
+        display: {
+          hideEmptySections: true,
+        },
         hero: {
           locationEs: 'FIUBA · UBA · Buenos Aires, Argentina',
           locationEn: 'FIUBA · UBA · Buenos Aires, Argentina',
@@ -507,11 +527,11 @@
         ],
         radioChips: [
           {
-            id: 'rad-uba',
-            titleEs: 'Radioafición & UBA Radio',
-            titleEn: 'Amateur Radio & UBA Radio',
-            descEs: 'Operación de estaciones, radiocomunicaciones y propuesta para establecer la licencia y estación institucional universitaria (UBA Radio).',
-            descEn: 'Station operations, RF communications, and proposal to establish an institutional university amateur radio license and station (UBA Radio).',
+            id: 'rad-lu3efh',
+            titleEs: 'LU3EFH',
+            titleEn: 'LU3EFH',
+            descEs: 'Licencia de radioaficionado emitida por ENACOM (Argentina).',
+            descEn: 'Amateur radio license issued by ENACOM (Argentina).',
           },
           {
             id: 'rad-yota',
@@ -646,6 +666,46 @@
         if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
       }
 
+      function applyMetaAndFavicon() {
+        const m = { ...DEFAULT_DATA.meta, ...(data.meta || {}) };
+        document.title = m.title || 'Franco Chioato';
+        const desc = pickLang(m.descriptionEs, m.descriptionEn) || '';
+        const setMeta = (selector, val) => {
+          let el = document.querySelector(selector);
+          if (!el && val) {
+            el = document.createElement('meta');
+            const attrMatch = selector.match(/\[(property|name)="([^"]+)"\]/);
+            if (attrMatch) el.setAttribute(attrMatch[1], attrMatch[2]);
+            document.head.appendChild(el);
+          }
+          if (el && val) el.setAttribute('content', val);
+        };
+        setMeta('meta[name="description"]', desc);
+        setMeta('meta[property="og:title"]', m.title || 'Franco Chioato');
+        setMeta('meta[property="og:description"]', desc);
+        if (safeUrl(m.siteUrl)) setMeta('meta[property="og:url"]', safeUrl(m.siteUrl));
+        if (safeUrl(m.ogImage)) {
+          setMeta('meta[property="og:image"]', safeUrl(m.ogImage));
+          setMeta('meta[name="twitter:card"]', 'summary_large_image');
+        }
+        const initials = String(m.faviconInitials || 'FC').slice(0, 3);
+        const bg = /^#[0-9a-fA-F]{6}$/.test(m.faviconBg || '') ? m.faviconBg : '#0f172a';
+        const acc = /^#[0-9a-fA-F]{6}$/.test(m.faviconAccent || '') ? m.faviconAccent : '#c97d4f';
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${bg}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="800" fill="#ffffff">${esc(initials)}</text><rect x="14" y="49" width="36" height="3.5" rx="2" fill="${acc}"/></svg>`;
+        const fav = document.getElementById('site-favicon');
+        if (fav) fav.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(svg));
+      }
+
+      function setSectionVisibility(sectionId, navHref, isEmpty) {
+        const hideEmpty = !(data.display && data.display.hideEmptySections === false);
+        const shouldHide = hideEmpty && isEmpty;
+        const sec = document.getElementById(sectionId);
+        if (sec) sec.classList.toggle('hidden', shouldHide);
+        document.querySelectorAll(`a[href="${navHref}"]`).forEach((a) => {
+          a.classList.toggle('hidden', shouldHide);
+        });
+      }
+
       let toastTimer = null;
       function showToast(msg) {
         const el = document.getElementById('toast');
@@ -708,6 +768,7 @@
       }
 
       function renderAll() {
+        applyMetaAndFavicon();
         const hero = data.hero || DEFAULT_DATA.hero;
         document.getElementById('hero-location').textContent = pickLang(hero.locationEs, hero.locationEn);
         document.getElementById('hero-subtitle').textContent = pickLang(hero.subtitleEs, hero.subtitleEn);
@@ -892,6 +953,13 @@
             </a>
           `).join('')
           : `<p class="col-span-full py-6 text-center text-sm text-slate-500">${esc(t('empty_generic'))}</p>`;
+
+        // Auto-hide empty optional sections & their nav/footer links
+        setSectionVisibility('voluntariado', '#voluntariado', volItems.length === 0);
+        setSectionVisibility('honors', '#honors', honItems.length === 0);
+        setSectionVisibility('hobbies', '#hobbies', (Array.isArray(data.hobbies) ? data.hobbies : []).filter((h) => hobbyLabel(h)).length === 0);
+        setSectionVisibility('news-media', '#news-media', newsItems.length === 0);
+        setSectionVisibility('links', '#links', publicLinks.length === 0);
 
         refreshIcons();
       }
