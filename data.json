@@ -1,9 +1,226 @@
 {
+  "hero": {
+    "locationEs": "Buenos Aires, Argentina",
+    "locationEn": "Buenos Aires, Argentina",
+    "subtitleEs": "Electrónica · Educación STEM · IEEE · Radioafición",
+    "subtitleEn": "Electronics · STEM Education · IEEE · Amateur Radio",
+    "bioEs": "Estudiante de ingeniería Electrónica en la Universidad de Buenos Aires (FIUBA), Educación STEM, Docente universitario asistente (UTDT), Miembro Estudiantil y Voluntario IEEE, Radioaficionado.",
+    "bioEn": "Electronics Engineering student at the University of Buenos Aires (FIUBA), STEM Education, Assistant University Teacher (UTDT), IEEE Student Member & Volunteer, Amateur Radio Operator."
+  },
   "contactEmail": "franco@francochioato.com.ar",
   "socialLinks": {
     "instagram": "https://instagram.com/fchioato",
-    "linkedin": "https://linkedin.com/in/franco-chioato"
+    "linkedin": "https://linkedin.com/in/franco-chioato",
+    "qrz": "https://www.qrz.com/db/LU3EFH",
+    "qrzCallsign": "LU3EFH/KR4ESR"
   },
+  "profileChips": [
+    {
+      "id": "prof-elec",
+      "icon": "cpu",
+      "titleEs": "Electrónica",
+      "titleEn": "Electronics",
+      "descEs": "Diseño de PCB, hardware electrónico y formación base en la Facultad de Ingeniería de la Universidad de Buenos Aires (FIUBA).",
+      "descEn": "PCB Design, electronic hardware, and foundational engineering studies at FIUBA (Faculty of Engineering, University of Buenos Aires)."
+    },
+    {
+      "id": "prof-ieee",
+      "icon": "globe",
+      "titleEs": "IEEE (Rama Estudiantil UBA y Global)",
+      "titleEn": "IEEE (UBA Student Branch & Global)",
+      "descEs": "Miembro Estudiantil. Coordinación y liderazgo en la Rama Estudiantil IEEE UBA. Miembro del Board de Servicios para Miembros de la Sociedad de Comunicaciones (IEEE ComSoc)",
+      "descEn": "Student Member. Leadership and coordination at the IEEE UBA Student Branch. Member of the IEEE Communications Society Board of Member Services (IEEE ComSoc)."
+    },
+    {
+      "id": "prof-edu",
+      "icon": "graduation-cap",
+      "titleEs": "Educación",
+      "titleEn": "Education",
+      "descEs": "Experiencia en TUMO Buenos Aires y actual rol como Profesor Auxiliar en la Universidad Torcuato Di Tella (UTDT).",
+      "descEn": "Experience at TUMO Buenos Aires and current role as Teaching Assistant at Universidad Torcuato Di Tella (UTDT)."
+    },
+    {
+      "id": "prof-1798507947604",
+      "icon": "terminal",
+      "titleEs": "Programación",
+      "titleEn": "Coding",
+      "descEs": "C++ , Python, JavaScript",
+      "descEn": "C++ , Python, JavaScript"
+    },
+    {
+      "id": "prof-1798507979754",
+      "icon": "layers",
+      "titleEs": "Impresión 3D",
+      "titleEn": "3D Printing",
+      "descEs": "Impresión y herramientas de modelado y diseño",
+      "descEn": "3D Printing and 3D Modeling/Design Tools"
+    },
+    {
+      "id": "prof-1798508158985",
+      "icon": "radio",
+      "titleEs": "Radiofrecuencia",
+      "titleEn": "Radio Frequency",
+      "descEs": "Conocimientos técnicos y experiencia práctica en \nel uso de antenas, instrumentos de medición, equipos de radio, \ntecnología SDR y modos analógicos y digitales.",
+      "descEn": "Technical knowledge and practical experience in\nthe use of antennas, measuring instruments, radio equipment,\nSDR technology, and analog and digital modes."
+    }
+  ],
+  "radioChips": [
+    {
+      "id": "rad-1798508309437",
+      "titleEs": "KR3ESR",
+      "titleEn": "",
+      "descEs": "Licencia de radioaficionado clase GENERAL emitida por la FCC (Estados Unidos)",
+      "descEn": "FCC-issued Amateur Radio GENERAL Class License"
+    },
+    {
+      "id": "rad-1798508406398",
+      "titleEs": "LU3EFH",
+      "titleEn": "",
+      "descEs": "Licencia de radioaficionado categoría NOVICIO emitida por ENACOM (Argentina). Poseedor del IARP (Permiso Internacional de Radioaficionado)",
+      "descEn": "NOVICE Class Amateur Radio License issued by ENACOM (Argentina). International Amateur Radio Permit (IARP) holder."
+    },
+    {
+      "id": "rad-1798508507690",
+      "titleEs": "YOTA Argentina / RCA",
+      "titleEn": "",
+      "descEs": "Miembro de Comisión YOTA - Radio Club Argentino. Grupo jóven dedicado a la promoción de la radioafición en menores de 25 años. Socio del Radio Club Argentino.",
+      "descEn": "Member of the YOTA Committee – Radio Club Argentino. A youth group dedicated to promoting amateur radio among people under 25. Radio Club Argentino Member."
+    }
+  ],
+  "cvConfig": {
+    "hasEnPdf": false
+  },
+  "languages": [
+    {
+      "id": "lng-es",
+      "nameEs": "Español",
+      "nameEn": "Spanish",
+      "levelEs": "Nativo",
+      "levelEn": "Native"
+    },
+    {
+      "id": "lng-en",
+      "nameEs": "Inglés",
+      "nameEn": "English",
+      "levelEs": "Competencia Profesional Completa",
+      "levelEn": "Full Working Proficiency"
+    }
+  ],
+  "skillGroups": [
+    {
+      "id": "sg-comp",
+      "titleEs": "Competencias principales",
+      "titleEn": "Core competencies",
+      "items": [
+        "Electrónica",
+        "Impresión 3D",
+        "Arduino"
+      ]
+    }
+  ],
+  "volunteeringItems": [
+    {
+      "id": "vol-1798500769187",
+      "titleEs": "Voluntario",
+      "titleEn": "Volunteer",
+      "org": "Roboteam / IEEE Women in Engineering Argentina",
+      "period": "En curso / Ongoing",
+      "descEs": "Voluntario en Roboteam (iniciativa de IEEE Women in Engineering Argentina), dictando talleres prácticos de robótica con tecnologías LEGO® para promover vocaciones STEM en infancias y adolescencias.",
+      "descEn": "Volunteer with Roboteam (an initiative of IEEE Women in Engineering Argentina), facilitating hands-on robotics workshops using LEGO® technologies to foster interest in STEM fields among children and adolescents."
+    },
+    {
+      "id": "vol-ieee",
+      "titleEs": "Presidente",
+      "titleEn": "Chair",
+      "org": "IEEE UBA Student Branch",
+      "period": "En curso / Ongoing",
+      "descEs": "Liderazgo de equipos de voluntarios, gestión administrativa/tesorería y redacción de reportes institucionales en español e inglés. Organización de eventos técnicos y vinculación institucional con empresas, universidades y profesionales de Argentina y el exterior.",
+      "descEn": "Leadership of volunteer teams, administrative/treasury management, and drafting of institutional reports in Spanish and English. Organization of technical events and institutional engagement with companies, universities, and professionals in Argentina and abroad."
+    },
+    {
+      "id": "vol-yota",
+      "titleEs": "Actividades Juveniles de Radioafición",
+      "titleEn": "Youth Amateur Radio Activities",
+      "org": "YOTA Argentina / Radio Club Argentino",
+      "period": "En curso / Ongoing",
+      "descEs": "Difusión de la radioafición y acompañamiento a nuevos interesados.",
+      "descEn": "Promoting amateur radio and welcoming newcomers."
+    }
+  ],
+  "honorsItems": [],
+  "hobbies": [
+    {
+      "es": "Filatelia",
+      "en": "Philately"
+    },
+    {
+      "es": "Radioafición",
+      "en": "Amateur Radio"
+    },
+    {
+      "es": "Electrónica",
+      "en": "Electronics"
+    },
+    {
+      "es": "Música Clásica",
+      "en": "Classical Music"
+    }
+  ],
+  "newsMediaItems": [
+    {
+      "id": "news-1798507177209",
+      "titleEs": "Nota en revista institucional Radio Club Argentino",
+      "titleEn": "Article - Argentine Radio Club Magazine",
+      "outlet": "Radio Club Argentino",
+      "date": "2026-10-15",
+      "youtubeUrl": "",
+      "pdfPath": "media/Nota_RCA.pdf",
+      "pdfLabelEs": "Descargar",
+      "pdfLabelEn": "Download",
+      "links": [
+        {
+          "label": "Radio Club Argentino",
+          "url": "https://www.lu4aa.org/area_socios/articulos/Argentina%20en%20los%20Campamentos%20YOTA%20-125.pdf"
+        }
+      ],
+      "summaryEs": "Nota sobre la Participación de Argentina en los Campamentos YOTA 2026 - Estados Unidos y Austria. Revista institucional Radio Club Argentino LU4AA",
+      "summaryEn": "Note on Argentina’s Participation in the 2026 YOTA Camps – United States and Austria. Institutional Magazine of the Radio Club Argentino (LU4AA)"
+    },
+    {
+      "id": "news-1798506879399",
+      "titleEs": "Entrevista con ORF Austria",
+      "titleEn": "ORF Austria Interview",
+      "outlet": "ORF Austria",
+      "date": "2026-07-29",
+      "youtubeUrl": "https://youtu.be/WqdVUreAI9A?si=yrDwclJCPaFKtQ2z",
+      "pdfPath": "",
+      "pdfLabelEs": "",
+      "pdfLabelEn": "",
+      "links": [],
+      "summaryEs": "Entrevista con la ORF Austríaca sobre el Contacto radial con la Estacion Espacial Internacional (ISS) En el campamento YOTA Wagrain 2026.",
+      "summaryEn": "Interview with the Austrian broadcaster ORF regarding the radio contact with the International Space Station (ISS) at the YOTA Wagrain 2026 camp."
+    },
+    {
+      "id": "news-1798500889641",
+      "titleEs": "Contacto radial con Astronauta - ARISS",
+      "titleEn": "Astronaut Radio Contact - Ariss",
+      "outlet": "9 News Colorado",
+      "date": "2025-06-19",
+      "youtubeUrl": "https://youtu.be/B-8vFVnK66Q",
+      "pdfPath": "",
+      "pdfLabelEs": "",
+      "pdfLabelEn": "",
+      "links": [
+        {
+          "label": "9 News",
+          "url": "https://www.9news.com/video/news/education/young-radio-operators-in-colorado-get-out-of-this-world-experience/73-2fe11be0-2023-4083-9a23-71d578dd8dab"
+        }
+      ],
+      "summaryEs": "Nota de 9 News Denver sobre el contacto realizado con la Astronauta de la NASA Nicole Ayers en la Estación Espacial Internacional",
+      "summaryEn": "9 News Denver report on the contact made with NASA astronaut Nicole Ayers aboard the International Space Station"
+    }
+  ],
+  "customLinks": [],
   "cvItems": [
     {
       "id": "cv-utdt",
@@ -41,63 +258,5 @@
       "descEs": "Cursada y exámenes en Álgebra, Física de Partículas y Análisis Matemático (Cálculo).",
       "descEn": "Coursework and exams in Algebra, Particle Physics, and Calculus."
     }
-  ],
-  "volunteeringItems": [
-    {
-      "id": "vol-1798500769187",
-      "titleEs": "Voluntario",
-      "titleEn": "Volunteer",
-      "org": "Roboteam / IEEE Women in Engineering Argentina",
-      "period": "En curso / Ongoing",
-      "descEs": "",
-      "descEn": ""
-    },
-    {
-      "id": "vol-ieee",
-      "titleEs": "Organización de Eventos y Divulgación",
-      "titleEn": "Event Organization & Outreach",
-      "org": "IEEE UBA Student Branch",
-      "period": "En curso / Ongoing",
-      "descEs": "Coordinación de jornadas técnicas, charlas y actividades para la comunidad estudiantil (incluyendo IEEE Day).",
-      "descEn": "Coordination of technical talks, workshops, and student community activities (including IEEE Day)."
-    },
-    {
-      "id": "vol-yota",
-      "titleEs": "Actividades Juveniles de Radioafición",
-      "titleEn": "Youth Amateur Radio Activities",
-      "org": "YOTA Argentina / Radio Club Argentino",
-      "period": "En curso / Ongoing",
-      "descEs": "Difusión de la radioafición y acompañamiento a nuevos interesados.",
-      "descEn": "Promoting amateur radio and welcoming newcomers."
-    }
-  ],
-  "honorsItems": [],
-  "hobbies": [
-    {
-      "es": "Filatelia",
-      "en": "Philately"
-    },
-    {
-      "es": "Radioafición",
-      "en": "Amateur Radio"
-    },
-    {
-      "es": "Electrónica",
-      "en": "Electronics"
-    }
-  ],
-  "newsMediaItems": [
-    {
-      "id": "news-1798500889641",
-      "titleEs": "Contacto radial con Astronauta - ARISS",
-      "titleEn": "Astronaut Radio Contact - Ariss",
-      "outlet": "9 News Colorado",
-      "date": "2025-07-10",
-      "youtubeUrl": "https://youtu.be/B-8vFVnK66Q",
-      "links": [],
-      "summaryEs": "",
-      "summaryEn": ""
-    }
-  ],
-  "customLinks": []
+  ]
 }
