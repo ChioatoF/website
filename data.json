@@ -143,11 +143,39 @@
       "titleEn": "Youth Amateur Radio Activities",
       "org": "YOTA Argentina / Radio Club Argentino",
       "period": "En curso / Ongoing",
-      "descEs": "Difusión de la radioafición y acompañamiento a nuevos interesados.",
-      "descEn": "Promoting amateur radio and welcoming newcomers."
+      "descEs": "Miembro de Comisión YOTA - Radio Club Argentino. Grupo jóven dedicado a la promoción de la radioafición en menores de 25 años. Socio del Radio Club Argentino.",
+      "descEn": "Member of the YOTA Committee – Radio Club Argentino. A youth group dedicated to promoting amateur radio among people under 25. Radio Club Argentino Member."
     }
   ],
-  "honorsItems": [],
+  "honorsItems": [
+    {
+      "id": "hon-1798510686858",
+      "titleEs": "Delegado Argentino - YOTA Wagrain 2026",
+      "titleEn": "",
+      "issuer": "Radio Club Argentino - YOTA R1",
+      "year": "2026",
+      "descEs": "Obtuve una beca para participar en el YOTA Camp en Wagrain, Austria, en 2026, organizado por la IARU R1 y la Sociedad Austriaca de Radioaficionados.",
+      "descEn": "Received Scholarship to participate in the YOTA Camp Wagrain, Austria 2026, Organized by IARU R1 and the Austrian Amateur Radio Society"
+    },
+    {
+      "id": "hon-1798510601077",
+      "titleEs": "Delegado Argentino - YOTA Denver 2025",
+      "titleEn": "",
+      "issuer": "Radio Club Argentino / Youth on The Air",
+      "year": "2025",
+      "descEs": "Obtuve una beca para participar en el YOTA Camp Denver 2025, organizado por Youth On the Air Americas.",
+      "descEn": "Received Scholarship to participate in the YOTA Camp Denver 2025, Organized by Youth On the Air Americas."
+    },
+    {
+      "id": "hon-1798510493020",
+      "titleEs": "US International Exchange Alumni",
+      "titleEn": "",
+      "issuer": "US Department of State / US Embassy Buenos Aires",
+      "year": "2021",
+      "descEs": "Seleccionado por la Embajada de Estados Unidos en Argentina para formar parte de dos programas de intercambio:  Campamento Nacional Juvenil de Ciencias 2021 y Fondos de Oportunidad de Education USA.  \n \nActualmente soy parte de la red de Becarios de Intercambio de EE.UU. y miembro del directorio en US Alumni Buenos Aires, donde además estoy a cargo de la base de datos de miembros. Trabajo constante con la Embajada de Estados Unidos en Buenos Aires (Public Affairs Section) en colaboración con programas, eventos e iniciativas.",
+      "descEn": "Selected by the U.S. Embassy in Argentina to participate in two exchange programs: the 2021 National Youth Science Camp and the EducationUSA Opportunity Funds program.\n\nI am currently part of the U.S. exchange alumni network and a board member of US Alumni Buenos Aires, where I also manage the member database. I work consistently with the U.S. Embassy in Buenos Aires (Public Affairs Section) in support of various programs, events, and initiatives."
+    }
+  ],
   "hobbies": [
     {
       "es": "Filatelia",
