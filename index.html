@@ -64,6 +64,24 @@
       transform: translateY(-2px);
       box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.14);
     }
+    /* Subtle Fade Up scroll reveal (Option 1) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-signal-500/20 selection:text-navy-900">
@@ -158,8 +176,9 @@
       />
       <div class="hero-overlay pointer-events-none absolute inset-0"></div>
 
-      <div class="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-        <div class="max-w-2xl">
+      <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <div class="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-2xl flex-1">
           <div class="inline-flex items-center gap-2 rounded-full border border-signal-400/30 bg-navy-900/70 px-3.5 py-1.5 text-xs font-medium text-signal-400 backdrop-blur-sm">
             <span class="h-1.5 w-1.5 rounded-full bg-signal-400"></span>
             <span id="hero-location">FIUBA · UBA · Buenos Aires, Argentina</span>
@@ -207,6 +226,19 @@
               LinkedIn
             </a>
           </div>
+        </div>
+
+        <!-- Optional Rounded Portrait -->
+        <div id="hero-photo-wrap" class="hidden shrink-0 self-center lg:self-auto">
+          <div class="relative rounded-2xl p-1 ring-1 ring-white/15 bg-gradient-to-br from-signal-400/25 via-white/5 to-copper-400/25 shadow-2xl backdrop-blur-sm">
+            <img
+              id="hero-photo-img"
+              src=""
+              alt="Franco Chioato"
+              class="h-56 w-56 rounded-[14px] object-cover object-top sm:h-64 sm:w-64 lg:h-72 lg:w-72"
+            />
+          </div>
+        </div>
         </div>
       </div>
     </section>
@@ -491,6 +523,8 @@
           subtitleEn: 'Electronics · IEEE · Education · Amateur Radio',
           bioEs: 'Estudiante de ingeniería en la Universidad de Buenos Aires (FIUBA), activo en IEEE (Rama UBA y proyección global), educación tecnológica (TUMO Buenos Aires y UTDT) y radioafición.',
           bioEn: 'Engineering student at the University of Buenos Aires (FIUBA), active in IEEE (UBA Branch & global outlook), tech education (TUMO Buenos Aires & UTDT), and amateur radio.',
+          photoPath: '',
+          photoAlt: 'Franco Chioato',
         },
         contactEmail: 'tu-correo@ejemplo.com',
         socialLinks: {
@@ -666,6 +700,33 @@
         if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
       }
 
+      let revealObserver = null;
+      function setupScrollReveal() {
+        const targets = document.querySelectorAll('main > section:not(#inicio)');
+        targets.forEach((el) => el.classList.add('reveal'));
+        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          targets.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        if (revealObserver) revealObserver.disconnect();
+        revealObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+        targets.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.92) {
+            el.classList.add('is-visible');
+          } else {
+            revealObserver.observe(el);
+          }
+        });
+      }
+
       function applyMetaAndFavicon() {
         const m = { ...DEFAULT_DATA.meta, ...(data.meta || {}) };
         document.title = m.title || 'Franco Chioato';
@@ -773,6 +834,19 @@
         document.getElementById('hero-location').textContent = pickLang(hero.locationEs, hero.locationEn);
         document.getElementById('hero-subtitle').textContent = pickLang(hero.subtitleEs, hero.subtitleEn);
         document.getElementById('hero-bio').textContent = pickLang(hero.bioEs, hero.bioEn);
+
+        const photoWrap = document.getElementById('hero-photo-wrap');
+        const photoImg = document.getElementById('hero-photo-img');
+        const photoSrc = safePdfHref(hero.photoPath);
+        if (photoSrc) {
+          photoImg.onerror = () => { photoWrap.classList.add('hidden'); };
+          photoImg.onload = () => { photoWrap.classList.remove('hidden'); };
+          photoImg.alt = hero.photoAlt || 'Franco Chioato';
+          photoImg.src = photoSrc;
+        } else {
+          photoWrap.classList.add('hidden');
+          photoImg.removeAttribute('src');
+        }
 
         const email = data.contactEmail || 'tu-correo@ejemplo.com';
         document.getElementById('display-email').textContent = email;
@@ -888,21 +962,33 @@
         newsEl.innerHTML = newsItems.length
           ? newsItems.map((i) => {
             const ytId = extractYoutubeId(i.youtubeUrl);
+            const imgHref = safePdfHref(i.imagePath);
             const links = Array.isArray(i.links) ? i.links.filter((l) => l && safeUrl(l.url)) : [];
             const pdfHref = safePdfHref(i.pdfPath);
             const pdfLabel = pickLang(i.pdfLabelEs, i.pdfLabelEn) || (lang === 'en' ? 'Download PDF' : 'Descargar PDF');
+            const titleText = pickLang(i.titleEs, i.titleEn);
+            const coverTarget = pdfHref || (links[0] ? safeUrl(links[0].url) : '');
+            const coverImg = imgHref
+              ? `<img src="${esc(imgHref)}" alt="${esc(titleText)}" loading="lazy" class="h-full w-full object-cover object-center transition duration-300 hover:scale-[1.02]" onerror="const w=this.closest('.aspect-video');if(w)w.style.display='none';" />`
+              : '';
             return `
               <article class="card-hover flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white">
                 ${ytId ? `
                   <div class="relative aspect-video w-full bg-navy-950">
                     <iframe
                       src="https://www.youtube.com/embed/${esc(ytId)}"
-                      title="${esc(pickLang(i.titleEs, i.titleEn))}"
+                      title="${esc(titleText)}"
                       class="h-full w-full"
                       frameborder="0"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowfullscreen
                     ></iframe>
+                  </div>
+                ` : imgHref ? `
+                  <div class="relative aspect-video w-full overflow-hidden bg-navy-950">
+                    ${coverTarget
+                      ? `<a href="${esc(coverTarget)}" target="_blank" rel="noopener noreferrer" class="block h-full w-full">${coverImg}</a>`
+                      : coverImg}
                   </div>
                 ` : ''}
                 <div class="flex flex-1 flex-col justify-between p-5">
@@ -962,6 +1048,7 @@
         setSectionVisibility('links', '#links', publicLinks.length === 0);
 
         refreshIcons();
+        setupScrollReveal();
       }
 
       function checkRedirectSlug() {
